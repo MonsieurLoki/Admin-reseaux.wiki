@@ -92,6 +92,10 @@ Le bridge *lan* est utilisé pour la communication interne entre les machines vi
 
 ![bridge lan](https://github.com/user-attachments/assets/b1872351-42b4-4a6d-a467-6eb129895fac)
 
+Maintenant que nous avons créé le bridge lan, nous pouvons y connecter toutes les vms. Donc on détruit vmbr1 et vmbr2, on connecte les interfaces de vm1 et vm2 au bridge lan, ainsi que les deux interfaces de la vm0, et on change toutes les interfaces de façon a préciser a quelles vlans elles appartiennent. On a choisi le vlan 431 pour l'interface ens6p19 pour l'interface de la vm0 et pour l'interface de la vm1. On a choisit le vlan 432 pour l'interface ens6p20 de la vm0 et l'interface de la vm2.
+
+![vlan](https://github.com/user-attachments/assets/51f0498f-8590-4f0b-b1d3-4a8e3e093bba)
+
 ## Création du cluster Proxmox
 Après avoir configuré les bridges réseau, nous avons procédé à la création d'un cluster Proxmox sur l'hyperviseur principal *"hyp-stu-431"*. Cette étape centralise la gestion des nœuds et permet une gestion plus flexible des machines virtuelles et des ressources réseau.
 
