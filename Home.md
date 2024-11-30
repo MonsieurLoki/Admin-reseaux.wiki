@@ -1,6 +1,9 @@
 # Rapport de laboratoire 2 - Administration des réseaux (Pratique)
 
-**Contributeur : Gaspard Derruine**
+## Contributeur : 
+- **Gaspard Derruine**
+- **Lilian Devroye**
+- **Giorgios Doussis**
 
 ## Introduction
 Ce rapport explique le déroulement du laboratoire 2 du cours T3012 - Administration des réseaux (Pratique), dans lequel l'objectif était de mettre en place et de configurer un cluster Proxmox. Ce cluster permet de gérer des machines virtuelles réparties sur deux hyperviseurs, d'effectuer des migrations entre ces hyperviseurs et de configurer un stockage partagé via iSCSI.
