@@ -8,10 +8,10 @@ Ce rapport explique le déroulement du laboratoire 2 du cours T3012 - Administra
 Le laboratoire s'est divisé en plusieurs étapes : la configuration réseau, la création des bridges, la mise en place du cluster, la configuration du stockage SAN et enfin, la migration des machines virtuelles.
 
 ## Prérequis et préparation du laboratoire
-Avant de commencer les configurations nécessaires, il était impératif de préparer l'infrastructure de base sur les deux hyperviseurs, *"hyp-stu-241"* et *"hyp-stu-242"*.
+Avant de commencer les configurations nécessaires, il était impératif de préparer l'infrastructure de base sur les deux hyperviseurs, *"hyp-stu-431"* et *"hyp-stu-432"*.
 
-*Hyp-stu-241* est notre hyperviseur principal qui héberge déjà plusieurs machines virtuelles et ressources réseau.  
-*Hyp-stu-242* a été ajouté en tant que deuxième hyperviseur, avec l'adresse IP `172.16.0.224`.
+*Hyp-stu-431* est notre hyperviseur principal qui héberge déjà plusieurs machines virtuelles et ressources réseau.  
+*Hyp-stu-432* a été ajouté en tant que deuxième hyperviseur, avec l'adresse IP `172.16.0.243`.
 
 Les configurations se basent sur celles déjà établies lors du Labo 1. Pour pouvoir utiliser les mises à jour de sécurité sans abonnement payant à Proxmox, nous avons modifié les fichiers de configuration APT des deux hyperviseurs en supprimant les sources payantes et en ajoutant les sources gratuites.
 
@@ -34,7 +34,7 @@ deb http://security.debian.org/debian-security bookworm-security main contrib
 ## Configuration des interfaces réseau
 Voici la configuration des interfaces sur chaque hyperviseur :
 
-### Hyperviseur *"hyp-stu-241"*
+### Hyperviseur *"hyp-stu-431"*
 | Interface réseau | MAC adresse             | Bridge Linux associé |
 |------------------|-------------------------|-----------------------|
 | enp6s18          | bc:24:11:a8:07:69       | vmbr0                 |
@@ -42,7 +42,7 @@ Voici la configuration des interfaces sur chaque hyperviseur :
 | enp6s20          | bc:24:11:9f:4a:f3       | san                   |
 | enp6s21          | bc:24:11:b1:4e:8f       | lan                   |
 
-### Hyperviseur *"hyp-stu-242"*
+### Hyperviseur *"hyp-stu-432"*
 | Interface réseau | MAC adresse             | Bridge Linux associé |
 |------------------|-------------------------|-----------------------|
 | enp6s18          | bc:24:11:8c:ef:28       | vmbr0                 |
@@ -58,39 +58,39 @@ Les bridges sont des interfaces virtuelles permettant de connecter les machines 
 ### Bridge *san*
 Le bridge *san* est dédié à la gestion du stockage entre les deux hyperviseurs. Nous avons attribué les adresses IP suivantes :
 
-- *"hyp-stu-241"* : `10.250.2.24`
-- *"hyp-stu-242"* : `10.250.2.224`
+- *"hyp-stu-431"* : `10.250.4.43`
+- *"hyp-stu-432"* : `10.250.4.243`
 
 Un MTU de 9000 a été configuré pour améliorer la performance des transferts de données en réduisant le nombre de paquets traités par le réseau.
 
 ### Bridge *migration*
 Le bridge *migration* est utilisé pour la migration des machines virtuelles entre les hyperviseurs. Ce bridge est configuré avec les adresses IP suivantes :
 
-- *"hyp-stu-241"* : `10.250.24.24`
-- *"hyp-stu-242"* : `10.250.24.224`
+- *"hyp-stu-431"* : `10.250.43.43`
+- *"hyp-stu-432"* : `10.250.43.243`
 
 ### Bridge *lan*
 Le bridge *lan* est utilisé pour la communication interne entre les machines virtuelles des deux hyperviseurs. Ce bridge n’a pas d’adresse IP attribuée, mais l’option VLAN aware a été activée pour permettre une gestion avancée des VLANs.
 
 ## Création du cluster Proxmox
-Après avoir configuré les bridges réseau, nous avons procédé à la création d'un cluster Proxmox sur l'hyperviseur principal *"hyp-stu-241"*. Cette étape centralise la gestion des nœuds et permet une gestion plus flexible des machines virtuelles et des ressources réseau.
+Après avoir configuré les bridges réseau, nous avons procédé à la création d'un cluster Proxmox sur l'hyperviseur principal *"hyp-stu-431"*. Cette étape centralise la gestion des nœuds et permet une gestion plus flexible des machines virtuelles et des ressources réseau.
 
-Nous avons créé un cluster en sélectionnant le Datacenter, puis en choisissant l'hyperviseur *"hyp-stu-241"*. Nous avons sélectionné le bridge *migration* pour interconnecter les nœuds du cluster.  
-Après la création du cluster, nous avons copié les informations nécessaires pour permettre à l'hyperviseur *"hyp-stu-242"* de rejoindre le cluster.
+Nous avons créé un cluster en sélectionnant le Datacenter, puis en choisissant l'hyperviseur *"hyp-stu-431"*. Nous avons sélectionné le bridge *migration* pour interconnecter les nœuds du cluster.  
+Après la création du cluster, nous avons copié les informations nécessaires pour permettre à l'hyperviseur *"hyp-stu-432"* de rejoindre le cluster.
 
-Sur *"hyp-stu-242"*, nous avons ajouté ce nœud au cluster en utilisant les informations copiées précédemment.
+Sur *"hyp-stu-432"*, nous avons ajouté ce nœud au cluster en utilisant les informations copiées précédemment.
 
 ## Configuration du stockage SAN et iSCSI
 La configuration du stockage SAN a permis de partager des ressources de stockage entre les deux hyperviseurs. Nous avons utilisé le protocole iSCSI pour créer un stockage partagé, ce qui permet aux deux nœuds du cluster d’accéder à des volumes partagés.
 
-Le portail iSCSI a été configuré avec l'IP `10.250.2.1` et la target associée à notre groupe a été spécifiée. Ensuite, nous avons créé un LVM (Logical Volume Manager) pour héberger les disques virtuels des machines migrées.
+Le portail iSCSI a été configuré avec l'IP `10.250.4.1` et la target associée à notre groupe a été spécifiée. Ensuite, nous avons créé un LVM (Logical Volume Manager) pour héberger les disques virtuels des machines migrées.
 
 ## Migration des machines virtuelles
 Une partie importante du laboratoire consistait à migrer des machines virtuelles entre les hyperviseurs pour tester la répartition des charges.
 
-Nous avons choisi de migrer la machine virtuelle *VM2* de *"hyp-stu-241"* vers *"hyp-stu-242"*. Cependant, une erreur a été rencontrée en raison de l’utilisation d’un périphérique CD/DVD local qui bloquait la migration. Pour résoudre ce problème, nous avons désactivé ce périphérique dans la configuration de la machine virtuelle.
+Nous avons choisi de migrer la machine virtuelle *VM2* de *"hyp-stu-431"* vers *"hyp-stu-432"*. Cependant, une erreur a été rencontrée en raison de l’utilisation d’un périphérique CD/DVD local qui bloquait la migration. Pour résoudre ce problème, nous avons désactivé ce périphérique dans la configuration de la machine virtuelle.
 
-Une fois la machine virtuelle prête, nous avons lancé la migration en cliquant sur *"Migrate"* et en sélectionnant *"hyp-stu-242"* comme cible de la migration. Une fois le processus terminé, nous avons vérifié que la machine virtuelle était toujours fonctionnelle sur le second hyperviseur et qu’elle était en mesure de communiquer avec *VM1* et avec internet.
+Une fois la machine virtuelle prête, nous avons lancé la migration en cliquant sur *"Migrate"* et en sélectionnant *"hyp-stu-432"* comme cible de la migration. Une fois le processus terminé, nous avons vérifié que la machine virtuelle était toujours fonctionnelle sur le second hyperviseur et qu’elle était en mesure de communiquer avec *VM1* et avec internet.
 
 ## Vérification de la migration
 Après la migration de *VM2*, nous avons effectué des tests de connectivité pour vérifier que la machine virtuelle était toujours accessible :
