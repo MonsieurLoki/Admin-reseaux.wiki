@@ -140,7 +140,8 @@ Nous allons maintenant créer un LVM pour stocker les disques virtuels. Voici co
 7. Cochez **Shared** pour partager ce stockage entre tous les nœuds et cliquez sur **Add** pour ajouter le LVM.
 
 Dans le screenshot ci-dessous, il n'y a rien dans base volume car nous avions déjà créer un LVM avant et nous n'avons donc plus d'option car nous l'avons déjà utilisé pour le LVM d'avant donc c'est normal.
-![LVM](https://github.com/user-attachments/assets/3ef57577-60da-41a7-8e07-46a7244b2cbd)
+
+![LVM](https://github.com/user-attachments/assets/abfa03a2-f320-436a-a04d-37fe8fa4db14)
 
 ### Migration de VM2
 Maintenant que ceci est fait, nous pouvons à présent migrer une de nos vm depuis l'hyperviseur 431 vers l'hyperviseur 432 pour répartir la charge. Prenons l'exemple de la vm2. Voici comment le faire :
