@@ -69,7 +69,13 @@ Le bridge *san* est dédié à la gestion du stockage entre les deux hyperviseur
 - *"hyp-stu-431"* : `10.250.4.43`
 - *"hyp-stu-432"* : `10.250.4.243`
 
-Un MTU de 9000 a été configuré pour améliorer la performance des transferts de données en réduisant le nombre de paquets traités par le réseau. Dans l'interface Proxmox, après avoir sélectionné "Create Linux Bridge", configurez le MTU dans les options avancées et reliez-le à l'interface physique appropriée.
+Un MTU de 9000 a été configuré pour améliorer la performance des transferts de données en réduisant le nombre de paquets traités par le réseau. Dans l'interface Proxmox, après avoir sélectionné "Create Linux Bridge", configurez le MTU dans les options avancées et reliez-le à l'interface physique enp6s20.
+
+![bridge san](https://github.com/user-attachments/assets/0c68acbd-2864-47f7-9cd9-5924de6ea266)
+
+Si il y a une erreur qui apparait pour le MTU, il faut aussi aller changer le MTU de l'interface physique à 9000.
+
+![image](https://github.com/user-attachments/assets/457f79a0-a5bb-4b7f-8c6d-62da0f5a5990)
 
 ### Bridge *migration*
 Le bridge *migration* est utilisé pour la migration des machines virtuelles entre les hyperviseurs. Ce bridge est configuré avec les adresses IP suivantes :
