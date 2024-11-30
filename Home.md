@@ -81,8 +81,12 @@ Le bridge *migration* est utilisé pour la migration des machines virtuelles ent
 - *"hyp-stu-431"* : `10.250.43.43`
 - *"hyp-stu-432"* : `10.250.43.243`
 
+![bridge mig](https://github.com/user-attachments/assets/8c0f8437-ba4d-424d-b172-3c2e4d261d85)
+
 ### Bridge *lan*
 Le bridge *lan* est utilisé pour la communication interne entre les machines virtuelles des deux hyperviseurs. Ce bridge n’a pas d’adresse IP attribuée, mais l’option VLAN aware a été activée pour permettre une gestion avancée des VLANs.
+
+![bridge lan](https://github.com/user-attachments/assets/b1872351-42b4-4a6d-a467-6eb129895fac)
 
 ## Création du cluster Proxmox
 Après avoir configuré les bridges réseau, nous avons procédé à la création d'un cluster Proxmox sur l'hyperviseur principal *"hyp-stu-431"*. Cette étape centralise la gestion des nœuds et permet une gestion plus flexible des machines virtuelles et des ressources réseau.
@@ -91,8 +95,14 @@ Après avoir configuré les bridges réseau, nous avons procédé à la créatio
 1. Dans l'interface web de Proxmox, allez dans le menu **Datacenter**.
 2. Sélectionnez l'hyperviseur *"hyp-stu-431"* dans le menu à gauche.
 3. Allez dans l'onglet **Cluster**, puis cliquez sur **Create Cluster**.
-4. Entrez un nom pour le cluster, par exemple *Proxmox-Cluster*, et sélectionnez le bridge *migration* pour la communication entre les nœuds.
+4. Entrez un nom pour le cluster, par exemple *cluster-43*, et sélectionnez le bridge *migration* pour la communication entre les nœuds.
 5. Cliquez sur **Create** pour créer le cluster.
+
+![create cluster](https://github.com/user-attachments/assets/0e772ce7-c718-48ec-8a7e-f74be0bc9f02)
+
+Ensuite, on va copier les informations qu'on va utiliser sur l'autre hyperviseur pour qu'il puisse aussi le rejoindre.
+
+![info cluster](https://github.com/user-attachments/assets/ae2f9495-3b5c-478d-9988-c0a921148066)
 
 ### Rejoindre un cluster sur *"hyp-stu-432"*
 1. Connectez-vous à l'interface web de Proxmox de *"hyp-stu-432"*.
@@ -100,33 +110,69 @@ Après avoir configuré les bridges réseau, nous avons procédé à la créatio
 3. Copiez les informations du cluster depuis *"hyp-stu-431"* et collez-les dans les champs appropriés sur *"hyp-stu-432"*.
 4. Cliquez sur **Join** pour ajouter ce nœud au cluster.
 
+![join cluster](https://github.com/user-attachments/assets/94da4e6f-14c2-41e7-94a7-0265cec0f3fb)
+
 ## Configuration du stockage SAN et iSCSI
 La configuration du stockage SAN a permis de partager des ressources de stockage entre les deux hyperviseurs. Nous avons utilisé le protocole iSCSI pour créer un stockage partagé, ce qui permet aux deux nœuds du cluster d’accéder à des volumes partagés.
 
 1. Dans l'interface web de Proxmox, allez dans l'onglet **Datacenter** puis sélectionnez **Storage**.
 2. Cliquez sur **Add** et sélectionnez **iSCSI**.
 3. Dans la fenêtre contextuelle, configurez les paramètres suivants :
-   - **ID** : Entrez un nom pour le stockage, par exemple *iSCSI-Storage*.
-   - **Portal** : Entrez l'IP du portail iSCSI, par exemple `10.250.4.1`.
+   - **ID** : Entrez un nom pour le stockage: *true-nas*.
+   - **Portal** : Entrez l'IP du portail iSCSI, dans notre cas `10.250.4.1`.
    - **Target** : Entrez la target associée à votre groupe.
-4. Cliquez sur **Add** pour ajouter le stockage iSCSI.
-5. Ensuite, dans l'onglet **Storage**, créez un volume LVM (Logical Volume Manager) en sélectionnant **LVM** et en associant le volume à l'iSCSI précédemment ajouté.
+4. s'assurer que l'option "Nodes" soit bien mise sur "All (No restrictions)"
+5. Cliquez sur **Add** pour ajouter le stockage iSCSI.
+![iSCSI](https://github.com/user-attachments/assets/e26a6b5d-7996-4c10-b649-10c17be29f34)
 
-## Migration des machines virtuelles
-Une partie importante du laboratoire consistait à migrer des machines virtuelles entre les hyperviseurs pour tester la répartition des charges.
+## Création du LVM
+Nous allons maintenant créer un LVM pour stocker les disques virtuels. Voici comment il faut procéder : 
+
+1. Allez dans l'onglet **Datacenter**, puis sélectionnez **Storage**.
+2. Cliquez sur **Add** et choisissez **LVM** dans le menu déroulant.
+3. Dans la fenêtre contextuelle, entrez un nom pour le LVM dans **ID** (par exemple, `LVM43` dans notre cas), puis sélectionnez votre stockage **iSCSI** dans **Base storage**.
+4. Dans **Base volume**, choisissez celui correspondant au numéro du groupe, puis configurez le **Volume group**.
+5. Cochez **Disk image** dans **Content** pour permettre au LVM de stocker des disques virtuels.
+6. Assurez-vous que **Nodes** est défini sur **All (No restrictions)** pour permettre l'accès à ce LVM depuis tous les nœuds.
+7. Cochez **Shared** pour partager ce stockage entre tous les nœuds et cliquez sur **Add** pour ajouter le LVM.
+
+Dans le screenshot ci-dessous, il n'y a rien dans base volume car nous avions déjà créer un LVM avant et nous n'avons donc plus d'option car nous l'avons déjà utilisé pour le LVM d'avant donc c'est normal.
+![LVM](https://github.com/user-attachments/assets/3ef57577-60da-41a7-8e07-46a7244b2cbd)
 
 ### Migration de VM2
-1. Dans l'interface Proxmox, sélectionnez la machine virtuelle *VM2* sur *"hyp-stu-431"*.
+Maintenant que ceci est fait, nous pouvons à présent migrer une de nos vm depuis l'hyperviseur 431 vers l'hyperviseur 432 pour répartir la charge. Prenons l'exemple de la vm2. Voici comment le faire :
+
+1. Sélectionnez la machine virtuelle *VM2* sur *"hyp-stu-431"*.
 2. Cliquez avec le bouton droit sur la machine virtuelle et sélectionnez **Migrate**.
 3. Dans la fenêtre contextuelle, choisissez *"hyp-stu-432"* comme cible pour la migration.
 4. Cliquez sur **Migrate** pour lancer le processus.
-5. Une fois la migration terminée, vérifiez que *VM2* est toujours fonctionnelle sur *"hyp-stu-432"* et qu’elle peut communiquer avec *VM1* et avec internet.
+
+![migrate](https://github.com/user-attachments/assets/390b253b-9ed7-4fa2-a5de-cedc05eadc38)
+
+![migrate](https://github.com/user-attachments/assets/4e48ec50-5036-43c0-a99d-dc53acefcb11)
+
+5. Attendre que la fenêtre affiche à la fin "TASK OK"
+
+![task ok](https://github.com/user-attachments/assets/729c3f8d-f812-48ae-b28a-f3d9808fce54)
+
+6. Une fois la migration terminée, vérifiez que *VM2* est toujours fonctionnelle sur *"hyp-stu-432"* et qu’elle peut communiquer avec *VM1* et avec internet.
+
+![vm2 ok](https://github.com/user-attachments/assets/b64c7a44-3f66-48c2-9b89-d2da0fe6a54b)
 
 ## Vérification de la migration
 Après la migration de *VM2*, nous avons effectué des tests de connectivité pour vérifier que la machine virtuelle était toujours accessible :
 
 - **Ping entre VM1 et VM2** : Vérification de la communication réseau entre les deux machines virtuelles.
+![vm1-vm2](https://github.com/user-attachments/assets/318284b1-fef2-435a-8b69-17c5e00e53f0)
+
 - **Ping vers internet depuis VM1 et VM2** : Vérification de l'accès à internet depuis les machines virtuelles pour confirmer la connectivité extérieure.
+![vm1](https://github.com/user-attachments/assets/a4e8820a-4c71-401a-a802-47c5b741d5a9)
+
+![vm2](https://github.com/user-attachments/assets/365a19b4-fdc3-45bb-920e-e6b5d0b3104f)
+
+- **Ping entre VM1 et VM2** : Vérification de la communication réseau entre les deux machines virtuelles.
+![vm2-vm1](https://github.com/user-attachments/assets/6a27222d-23bf-43a8-ae3b-2498ccfb55c2)
+
 
 Les tests ont confirmé que la migration s'était effectuée correctement et que les machines virtuelles pouvaient toujours communiquer entre elles et avec internet.
 
