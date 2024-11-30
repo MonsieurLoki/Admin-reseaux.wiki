@@ -118,7 +118,7 @@ Ensuite, on va copier les informations qu'on va utiliser sur l'autre hyperviseur
 3. Copiez les informations du cluster depuis *"hyp-stu-431"* et collez-les dans les champs appropriés sur *"hyp-stu-432"*.
 4. Cliquez sur **Join** pour ajouter ce nœud au cluster.
 
-![join cluster](https://github.com/user-attachments/assets/94da4e6f-14c2-41e7-94a7-0265cec0f3fb)
+![join cluster](https://github.com/user-attachments/assets/e4a05c5a-7590-4062-ae9e-6d6ae35bf926)
 
 ## Configuration du stockage SAN et iSCSI
 La configuration du stockage SAN a permis de partager des ressources de stockage entre les deux hyperviseurs. Nous avons utilisé le protocole iSCSI pour créer un stockage partagé, ce qui permet aux deux nœuds du cluster d’accéder à des volumes partagés.
