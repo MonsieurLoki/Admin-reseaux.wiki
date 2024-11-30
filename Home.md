@@ -75,6 +75,7 @@ Le bridge *san* est dédié à la gestion du stockage entre les deux hyperviseur
 Un MTU de 9000 a été configuré pour améliorer la performance des transferts de données en réduisant le nombre de paquets traités par le réseau. Dans l'interface Proxmox, après avoir sélectionné "Create Linux Bridge", configurez le MTU dans les options avancées et reliez-le à l'interface physique enp6s20.
 
 ![bridge san](https://github.com/user-attachments/assets/852eb8e0-5cb6-44a3-852a-cdd2fe297321)
+
 Si il y a une erreur qui apparait pour le MTU, il faut aussi aller changer le MTU de l'interface physique à 9000.
 
 ![bridge san](https://github.com/user-attachments/assets/8bdf4f96-a6d0-4da1-9e2a-06e138c9fb7f)
@@ -139,7 +140,7 @@ Nous allons maintenant créer un LVM pour stocker les disques virtuels. Voici co
 6. Assurez-vous que **Nodes** est défini sur **All (No restrictions)** pour permettre l'accès à ce LVM depuis tous les nœuds.
 7. Cochez **Shared** pour partager ce stockage entre tous les nœuds et cliquez sur **Add** pour ajouter le LVM.
 
-Dans le screenshot ci-dessous, il n'y a rien dans base volume car nous avions déjà créer un LVM avant et nous n'avons donc plus d'option car nous l'avons déjà utilisé pour le LVM d'avant donc c'est normal.
+Dans le screenshot ci-dessous, il n'y a rien dans base volume car nous avions déjà créé un LVM avant et nous n'avons donc plus d'option car nous l'avons déjà utilisé pour le LVM d'avant donc c'est normal.
 
 ![LVM](https://github.com/user-attachments/assets/abfa03a2-f320-436a-a04d-37fe8fa4db14)
 
