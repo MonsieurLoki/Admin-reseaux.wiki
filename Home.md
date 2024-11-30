@@ -176,5 +176,10 @@ Après la migration de *VM2*, nous avons effectué des tests de connectivité po
 
 Les tests ont confirmé que la migration s'était effectuée correctement et que les machines virtuelles pouvaient toujours communiquer entre elles et avec internet.
 
+##Schéma
+Ce schéma représente notre réseau après avoir finaliser le labo 2:
+
+![schéma](https://github.com/user-attachments/assets/dde24884-15d7-4aac-a7f8-c1b2b79b1fce)
+
 ## Conclusion
 Le laboratoire a permis de configurer et de gérer un cluster Proxmox avec succès. Nous avons mis en place des bridges pour gérer les réseaux, créé un cluster pour la gestion centralisée, configuré un stockage SAN via iSCSI et effectué des migrations de machines virtuelles entre les nœuds du cluster. Après la migration, toutes les machines virtuelles ont conservé leur capacité à communiquer et à accéder à internet.
