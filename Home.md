@@ -19,6 +19,7 @@ La commande suivante a été utilisée pour vider les sources existantes et remp
 
 ```bash
 rm /etc/apt/sources.list.d/*
+```
 
 ## Configuration des interfaces réseau
 Les interfaces réseau sont cruciales pour assurer la communication entre les hyperviseurs, ainsi qu'avec les machines virtuelles. Voici la configuration des interfaces sur chaque hyperviseur :
