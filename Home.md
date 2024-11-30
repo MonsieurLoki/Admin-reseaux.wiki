@@ -15,10 +15,20 @@ Avant de commencer les configurations nécessaires, il était impératif de pré
 
 Les configurations se basent sur celles déjà établies lors du Labo 1. Pour pouvoir utiliser les mises à jour de sécurité sans abonnement payant à Proxmox, nous avons modifié les fichiers de configuration APT des deux hyperviseurs en supprimant les sources payantes et en ajoutant les sources gratuites.
 
-La commande suivante a été utilisée pour vider les sources existantes et remplacer le contenu du fichier `/etc/apt/sources.list` :
+Nous avons utilisé la commande suivante dans la console de chacun de nos hyperviseurs pour vider les sources existantes et remplacer le contenu du fichier `/etc/apt/sources.list` :
 
 ```bash
 rm /etc/apt/sources.list.d/*
+```
+On a ensuite remplacer le contenu du fichier `/etc/apt/sources.list` par ceci:
+```bash
+deb http://ftp.debian.org/debian bookworm main contrib
+deb http://ftp.debian.org/debian bookworm-updates main contrib
+# Proxmox VE pve-no-subscription repository provided by proxmox.com,
+# NOT recommended for production use
+deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription
+# security updates
+deb http://security.debian.org/debian-security bookworm-security main contrib
 ```
 
 ## Configuration des interfaces réseau
