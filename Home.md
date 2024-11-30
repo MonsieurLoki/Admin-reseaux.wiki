@@ -166,6 +166,7 @@ Après la migration de *VM2*, nous avons effectué des tests de connectivité po
 ![vm1-vm2](https://github.com/user-attachments/assets/318284b1-fef2-435a-8b69-17c5e00e53f0)
 
 - **Ping vers internet depuis VM1 et VM2** : Vérification de l'accès à internet depuis les machines virtuelles pour confirmer la connectivité extérieure.
+
 ![vm1](https://github.com/user-attachments/assets/a4e8820a-4c71-401a-a802-47c5b741d5a9)
 
 ![vm2](https://github.com/user-attachments/assets/28a42a2d-bf6d-44d3-a764-43c8422bce7e)
