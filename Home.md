@@ -15,12 +15,14 @@ Avant de commencer les configurations nécessaires, il était impératif de pré
 
 Les configurations se basent sur celles déjà établies lors du Labo 1. Pour pouvoir utiliser les mises à jour de sécurité sans abonnement payant à Proxmox, nous avons modifié les fichiers de configuration APT des deux hyperviseurs en supprimant les sources payantes et en ajoutant les sources gratuites.
 
-Nous avons utilisé la commande suivante dans la console de chacun de nos hyperviseurs pour vider les sources existantes et remplacer le contenu du fichier `/etc/apt/sources.list` :
+### Modification des sources APT
+
+Nous avons utilisé la commande suivante dans la console de chaque hyperviseur pour vider les sources existantes et remplacer le contenu du fichier `/etc/apt/sources.list` :
 
 ```bash
 rm /etc/apt/sources.list.d/*
 ```
-On a ensuite remplacer le contenu du fichier `/etc/apt/sources.list` par ceci:
+Ensuite, nous avons remplacé le contenu du fichier /etc/apt/sources.list par ceci :
 ```bash
 deb http://ftp.debian.org/debian bookworm main contrib
 deb http://ftp.debian.org/debian bookworm-updates main contrib
@@ -55,13 +57,19 @@ Sur chaque hyperviseur, les interfaces physiques ont été assignées à des bri
 ## Création des bridges réseau
 Les bridges sont des interfaces virtuelles permettant de connecter les machines virtuelles au réseau physique. Pour ce laboratoire, nous avons créé trois bridges Linux sur chaque hyperviseur : *san*, *migration*, et *lan*.
 
+### Création des bridges via l'interface web de Proxmox
+1. Connectez-vous à l'interface web de Proxmox en utilisant votre navigateur, en entrant l'adresse IP de votre hyperviseur (par exemple, `https://172.16.0.243:8006` pour *hyp-stu-432*).
+2. Allez dans l'onglet **Datacenter** (en haut à gauche) puis sélectionnez le premier hyperviseur (par exemple *hyp-stu-431*) dans le menu à gauche.
+3. Allez ensuite dans l'onglet **Network** pour afficher les interfaces réseau.
+4. Cliquez sur **Create** (en haut à droite) et sélectionnez **Linux Bridge**.
+
 ### Bridge *san*
 Le bridge *san* est dédié à la gestion du stockage entre les deux hyperviseurs. Nous avons attribué les adresses IP suivantes :
 
 - *"hyp-stu-431"* : `10.250.4.43`
 - *"hyp-stu-432"* : `10.250.4.243`
 
-Un MTU de 9000 a été configuré pour améliorer la performance des transferts de données en réduisant le nombre de paquets traités par le réseau.
+Un MTU de 9000 a été configuré pour améliorer la performance des transferts de données en réduisant le nombre de paquets traités par le réseau. Dans l'interface Proxmox, après avoir sélectionné "Create Linux Bridge", configurez le MTU dans les options avancées et reliez-le à l'interface physique appropriée.
 
 ### Bridge *migration*
 Le bridge *migration* est utilisé pour la migration des machines virtuelles entre les hyperviseurs. Ce bridge est configuré avec les adresses IP suivantes :
@@ -75,22 +83,40 @@ Le bridge *lan* est utilisé pour la communication interne entre les machines vi
 ## Création du cluster Proxmox
 Après avoir configuré les bridges réseau, nous avons procédé à la création d'un cluster Proxmox sur l'hyperviseur principal *"hyp-stu-431"*. Cette étape centralise la gestion des nœuds et permet une gestion plus flexible des machines virtuelles et des ressources réseau.
 
-Nous avons créé un cluster en sélectionnant le Datacenter, puis en choisissant l'hyperviseur *"hyp-stu-431"*. Nous avons sélectionné le bridge *migration* pour interconnecter les nœuds du cluster.  
-Après la création du cluster, nous avons copié les informations nécessaires pour permettre à l'hyperviseur *"hyp-stu-432"* de rejoindre le cluster.
+### Création du cluster sur *"hyp-stu-431"*
+1. Dans l'interface web de Proxmox, allez dans le menu **Datacenter**.
+2. Sélectionnez l'hyperviseur *"hyp-stu-431"* dans le menu à gauche.
+3. Allez dans l'onglet **Cluster**, puis cliquez sur **Create Cluster**.
+4. Entrez un nom pour le cluster, par exemple *Proxmox-Cluster*, et sélectionnez le bridge *migration* pour la communication entre les nœuds.
+5. Cliquez sur **Create** pour créer le cluster.
 
-Sur *"hyp-stu-432"*, nous avons ajouté ce nœud au cluster en utilisant les informations copiées précédemment.
+### Rejoindre un cluster sur *"hyp-stu-432"*
+1. Connectez-vous à l'interface web de Proxmox de *"hyp-stu-432"*.
+2. Allez dans l'onglet **Cluster**, puis cliquez sur **Join Cluster**.
+3. Copiez les informations du cluster depuis *"hyp-stu-431"* et collez-les dans les champs appropriés sur *"hyp-stu-432"*.
+4. Cliquez sur **Join** pour ajouter ce nœud au cluster.
 
 ## Configuration du stockage SAN et iSCSI
 La configuration du stockage SAN a permis de partager des ressources de stockage entre les deux hyperviseurs. Nous avons utilisé le protocole iSCSI pour créer un stockage partagé, ce qui permet aux deux nœuds du cluster d’accéder à des volumes partagés.
 
-Le portail iSCSI a été configuré avec l'IP `10.250.4.1` et la target associée à notre groupe a été spécifiée. Ensuite, nous avons créé un LVM (Logical Volume Manager) pour héberger les disques virtuels des machines migrées.
+1. Dans l'interface web de Proxmox, allez dans l'onglet **Datacenter** puis sélectionnez **Storage**.
+2. Cliquez sur **Add** et sélectionnez **iSCSI**.
+3. Dans la fenêtre contextuelle, configurez les paramètres suivants :
+   - **ID** : Entrez un nom pour le stockage, par exemple *iSCSI-Storage*.
+   - **Portal** : Entrez l'IP du portail iSCSI, par exemple `10.250.4.1`.
+   - **Target** : Entrez la target associée à votre groupe.
+4. Cliquez sur **Add** pour ajouter le stockage iSCSI.
+5. Ensuite, dans l'onglet **Storage**, créez un volume LVM (Logical Volume Manager) en sélectionnant **LVM** et en associant le volume à l'iSCSI précédemment ajouté.
 
 ## Migration des machines virtuelles
 Une partie importante du laboratoire consistait à migrer des machines virtuelles entre les hyperviseurs pour tester la répartition des charges.
 
-Nous avons choisi de migrer la machine virtuelle *VM2* de *"hyp-stu-431"* vers *"hyp-stu-432"*. Cependant, une erreur a été rencontrée en raison de l’utilisation d’un périphérique CD/DVD local qui bloquait la migration. Pour résoudre ce problème, nous avons désactivé ce périphérique dans la configuration de la machine virtuelle.
-
-Une fois la machine virtuelle prête, nous avons lancé la migration en cliquant sur *"Migrate"* et en sélectionnant *"hyp-stu-432"* comme cible de la migration. Une fois le processus terminé, nous avons vérifié que la machine virtuelle était toujours fonctionnelle sur le second hyperviseur et qu’elle était en mesure de communiquer avec *VM1* et avec internet.
+### Migration de VM2
+1. Dans l'interface Proxmox, sélectionnez la machine virtuelle *VM2* sur *"hyp-stu-431"*.
+2. Cliquez avec le bouton droit sur la machine virtuelle et sélectionnez **Migrate**.
+3. Dans la fenêtre contextuelle, choisissez *"hyp-stu-432"* comme cible pour la migration.
+4. Cliquez sur **Migrate** pour lancer le processus.
+5. Une fois la migration terminée, vérifiez que *VM2* est toujours fonctionnelle sur *"hyp-stu-432"* et qu’elle peut communiquer avec *VM1* et avec internet.
 
 ## Vérification de la migration
 Après la migration de *VM2*, nous avons effectué des tests de connectivité pour vérifier que la machine virtuelle était toujours accessible :
@@ -102,4 +128,3 @@ Les tests ont confirmé que la migration s'était effectuée correctement et que
 
 ## Conclusion
 Le laboratoire a permis de configurer et de gérer un cluster Proxmox avec succès. Nous avons mis en place des bridges pour gérer les réseaux, créé un cluster pour la gestion centralisée, configuré un stockage SAN via iSCSI et effectué des migrations de machines virtuelles entre les nœuds du cluster. Après la migration, toutes les machines virtuelles ont conservé leur capacité à communiquer et à accéder à internet.
-
