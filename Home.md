@@ -37,18 +37,18 @@ Voici la configuration des interfaces sur chaque hyperviseur :
 ### Hyperviseur *"hyp-stu-241"*
 | Interface réseau | MAC adresse             | Bridge Linux associé |
 |------------------|-------------------------|-----------------------|
-| enp6s18          | bc:24:11:5e:la:6a       | vmbr0                 |
-| enp6s19          | bc:24:11:52:25:3c       | migration             |
-| enp6s20          | bc:24:11:bf:77:a6       | san                   |
-| enp6s21          | bc:24:11:5e:la:6a       | lan                   |
+| enp6s18          | bc:24:11:a8:07:69       | vmbr0                 |
+| enp6s19          | bc:24:11:8f:8f:9a       | migration             |
+| enp6s20          | bc:24:11:9f:4a:f3       | san                   |
+| enp6s21          | bc:24:11:b1:4e:8f       | lan                   |
 
 ### Hyperviseur *"hyp-stu-242"*
 | Interface réseau | MAC adresse             | Bridge Linux associé |
 |------------------|-------------------------|-----------------------|
-| enp6s18          | bc:24:11:e4:8e:b9       | vmbr0                 |
-| enp6s19          | bc:24:11:63:e5:5c       | migration             |
-| enp6s20          | bc:24:11:70:0a:61       | san                   |
-| enp6s21          | bc:24:11:cd:35:24       | lan                   |
+| enp6s18          | bc:24:11:8c:ef:28       | vmbr0                 |
+| enp6s19          | bc:24:11:03:1e:34       | migration             |
+| enp6s20          | bc:24:11:a0:0c:7c       | san                   |
+| enp6s21          | bc:24:11:35:c8:b6       | lan                   |
 
 Sur chaque hyperviseur, les interfaces physiques ont été assignées à des bridges spécifiques afin de séparer les réseaux utilisés par les machines virtuelles et le stockage.
 
