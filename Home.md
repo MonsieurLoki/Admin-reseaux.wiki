@@ -177,7 +177,7 @@ Après la migration de *VM2*, nous avons effectué des tests de connectivité po
 
 Les tests ont confirmé que la migration s'était effectuée correctement et que les machines virtuelles pouvaient toujours communiquer entre elles et avec internet.
 
-##Schéma
+## Schéma
 Ce schéma représente notre réseau après avoir finaliser le labo 2:
 
 ![schéma](https://github.com/user-attachments/assets/dde24884-15d7-4aac-a7f8-c1b2b79b1fce)
