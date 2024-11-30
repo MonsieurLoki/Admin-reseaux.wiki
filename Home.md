@@ -32,7 +32,7 @@ deb http://security.debian.org/debian-security bookworm-security main contrib
 ```
 
 ## Configuration des interfaces réseau
-Les interfaces réseau sont cruciales pour assurer la communication entre les hyperviseurs, ainsi qu'avec les machines virtuelles. Voici la configuration des interfaces sur chaque hyperviseur :
+Voici la configuration des interfaces sur chaque hyperviseur :
 
 ### Hyperviseur *"hyp-stu-241"*
 | Interface réseau | MAC adresse             | Bridge Linux associé |
