@@ -447,6 +447,33 @@ Ainsi, les paramètres du GPO **"Etudiants Policy"** s'appliqueront uniquement a
 
 ![image](https://github.com/user-attachments/assets/a058775b-16b5-45c4-8949-da8401961de5)
 
+## 8. Questions
+### 8.1 A quoi correspond l’acronyme “fsmo” dans le cadre de ce cours ? Expliquez brièvement le concept associé.
+
+L’acronyme FSMO signifie _Flexible Single Master Operations_. Dans un environnement Active Directory, les rôles FSMO garantissent le fonctionnement cohérent et continu du domaine en centralisant certaines fonctions critiques sur un contrôleur de domaine spécifique. L’objectif est d’assurer que l’annuaire continue de fournir authentifications et autorisations aux utilisateurs sans interruption.
+
+Voici les 5 rôles FSMO:
+   - **Schema Master**
+   - **Domain Naming Master**
+   - **RID Master**
+   - **PDC Emulator**
+   - **Infrastructure Master**
+
+### 8.2 Qu’est-ce qu’une GPO? A quoi ça sert?
+
+Une GPO (Group Policy Object) est un ensemble de paramètres appliqués à des utilisateurs et des ordinateurs d’un domaine Active Directory. Elle permet de centraliser la configuration (sécurité, installation de logiciels, paramètres système) et d’appliquer des règles uniformes (ex. politiques de mot de passe, autorisation du RDP) afin de simplifier la gestion et d’assurer la cohérence dans tout le domaine.
+
+### 8.3 Dans les User Groups, quelle est la différence entre un Security Group et un Distribution Group? Quels sont les scopes possible d’un Security Group et à quoi correspond chaque scope?
+
+Security Group : Permet d’accorder des autorisations d’accès aux ressources (fichiers, imprimantes, etc.) aux membres.
+Distribution Group : Conçu uniquement pour la distribution de mails, sans gestion de droits d’accès.
+
+Scopes d’un Security Group :
+
+Domain Local : Autorisations valables dans le domaine local, peut inclure des membres d’autres domaines.
+Global : Membres issus du même domaine, autorisations utilisables dans toute la forêt.
+Universal : Membres et autorisations à l’échelle de la forêt, idéal pour les environnements multi-domaines.
+
 ## Schéma
 
 ## Conclusion
