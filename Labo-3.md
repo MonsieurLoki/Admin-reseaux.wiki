@@ -446,6 +446,9 @@ Pour que les paramètres du GPO s'appliquent au groupe **"etudiants"**, nous dev
 Ainsi, les paramètres du GPO **"Etudiants Policy"** s'appliqueront uniquement aux utilisateurs du groupe **"etudiants"**.
 
 ![image](https://github.com/user-attachments/assets/a058775b-16b5-45c4-8949-da8401961de5)
+![image](https://github.com/user-attachments/assets/1be16a08-7ef7-4dc5-93e3-ea5d4a8c086a)
+![image](https://github.com/user-attachments/assets/842242a2-22b7-4025-8a04-5658776b7b3b)
+
 
 ## Schéma
 
