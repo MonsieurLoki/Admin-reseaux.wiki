@@ -68,13 +68,13 @@ Dans le cadre de la mise en place de l'**Active Directory**, nous créons deux m
 - **Le client** : qui sera membre du domaine.
 
 Nous suivons la procédure standard pour créer ces machines virtuelles, en nous assurant de bien configurer les ressources (**CPU**, **RAM**, **stockage**) et de sélectionner les images ISO que nous avons téléchargées.
-Voici le lien de la procédure que nous avons suivis : [Lien](https://github.com/MonsieurLoki/Admin-reseaux/wiki/Cr%C3%A9ation-machine-virtuelle-Windows-Server-2022)
+Voici le lien de la procédure que nous avons suivie : [Lien](https://github.com/MonsieurLoki/Admin-reseaux/wiki/Cr%C3%A9ation-machine-virtuelle-Windows-Server-2022)
 
 ### 2. Installation du Système d'Exploitation Windows Server 2022
 
 #### 2.1. Installation du Système d'Exploitation
 
-Voici le lien de la procédure que nous avons suivis pour installer Windows Server 2022 sur les machines virtuelles : [Lien](https://github.com/MonsieurLoki/Admin-reseaux/wiki/Installation-Windows-Server-2022-sur-une-machine-virtuelle)
+Voici le lien de la procédure que nous avons suivie pour installer Windows Server 2022 sur les machines virtuelles : [Lien](https://github.com/MonsieurLoki/Admin-reseaux/wiki/Installation-Windows-Server-2022-sur-une-machine-virtuelle)
 
 #### 2.2. Connexion au Compte Administrateur
 Une fois l'installation terminée et la machine virtuelle redémarrée, nous arrivons sur l'écran de connexion.
@@ -250,7 +250,7 @@ Après l'installation des rôles, une notification apparaît dans le **Server Ma
 
 ![image](https://github.com/user-attachments/assets/b04bacfd-e326-4bc3-b33b-6599c2a15b35)
 
-7. On peut voir les sélections que nous avons effectuer et cliquer sur **Next**.
+7. On peut voir les sélections que nous avons effectuées et cliquées sur **Next**.
 
 ![image](https://github.com/user-attachments/assets/d754feba-56e2-4535-a37b-11139c5071d1)
 
@@ -476,6 +476,8 @@ Universal : Membres et autorisations à l’échelle de la forêt, idéal pour l
 
 ## Schéma
 
+![image](https://github.com/user-attachments/assets/5d479783-3eb7-410f-975e-06759c3b3d96)
+
 ## Conclusion
-En résumé, nous avons mis en place une infrastructure **Active Directory** opérationnelle sur **Windows Server 2022**. Après avoir ajusté notre environnement, créé les machines virtuelles et effectué les configurations de base, nous avons structuré notre domaine avec des **Unités Organisationnelles**, des **utilisateurs**, des **groupes** et des **GPO spécifiques**. Cela nous a permis de comprendre et d'appliquer les principes essentiels de l'administration réseau sous Windows.
+En résumé, nous avons mis en place une infrastructure Active Directory opérationnelle sur Windows Server 2022. Après avoir ajusté notre environnement, créé les machines virtuelles et effectué les configurations de base, nous avons structuré notre domaine avec des Organizational Units, des utilisateurs, des groupes et des GPO spécifiques. Cela nous a permis de comprendre et d'appliquer les principes essentiels de l'administration réseau sous Windows.
 
