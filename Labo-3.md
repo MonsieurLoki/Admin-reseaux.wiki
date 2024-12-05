@@ -1,9 +1,12 @@
 ## Contributeurs :
-- **Derruine Gaspard** 
-- **Lilan Devroye**
+- **Gaspard Derruine** 
+- **Lilian Devroye**
+- **Giorgios Doussis
 
-## Contexte
-Dans ce rapport, nous détaillons la procédure complète pour réaliser le **Labo 3** du cours **T3012 - Administration des réseaux (Pratique)**.
+## Introduction
+Ce rapport présente le déroulement du laboratoire 3 du cours T3012 - Administration des réseaux (Pratique), dont l'objectif était de mettre en place et de configurer une infrastructure **Active Directory** sur **Windows Server 2022**. Ce laboratoire a impliqué la création de machines virtuelles, l'ajout de rôles et fonctionnalités, la gestion des utilisateurs et des groupes, ainsi que l'intégration de l'ordinateur au domaine.
+
+Le laboratoire s'est divisé en plusieurs étapes : la création des unités organisationnelles, la configuration des machines, l'ajout d'utilisateurs et de groupes, l'intégration du client au domaine et la gestion des politiques de domaine.
 
 ## Procédure
 
