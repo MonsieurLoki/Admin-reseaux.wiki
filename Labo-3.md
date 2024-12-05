@@ -474,10 +474,10 @@ Domain Local : Autorisations valables dans le domaine local, peut inclure des me
 Global : Membres issus du même domaine, autorisations utilisables dans toute la forêt.
 Universal : Membres et autorisations à l’échelle de la forêt, idéal pour les environnements multi-domaines.
 
-## Schéma
+## 9. Schéma
 
 ![image](https://github.com/user-attachments/assets/5d479783-3eb7-410f-975e-06759c3b3d96)
 
-## Conclusion
+## 10. Conclusion
 En résumé, nous avons mis en place une infrastructure Active Directory opérationnelle sur Windows Server 2022. Après avoir ajusté notre environnement, créé les machines virtuelles et effectué les configurations de base, nous avons structuré notre domaine avec des Organizational Units, des utilisateurs, des groupes et des GPO spécifiques. Cela nous a permis de comprendre et d'appliquer les principes essentiels de l'administration réseau sous Windows.
 
