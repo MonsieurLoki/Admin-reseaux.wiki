@@ -21,7 +21,9 @@ Nous commençons par supprimer l'espace de stockage **ZFS** que nous avions cré
 
 1. Nous allons dans l'onglet **ZFS** de l'un de nos hyperviseurs.
 2. Nous cliquons sur **More**, puis sélectionnons **Destroy**.
-3. Un message de confirmation apparaît ; nous saisissons le nom du volume ZFS et confirmons en cliquant sur **Remove**.
+3. Un message de confirmation apparaît, on entre le nom du volume ZFS et confirmons en cliquant sur **Remove**.
+![zfs](https://github.com/user-attachments/assets/7453e183-a4b6-454e-8050-32bab7238414)
+![zfs](https://github.com/user-attachments/assets/4cc42875-2448-470b-85ea-db3e587a0445)
 4. Ensuite, nous supprimons également cet espace de stockage dans l'onglet **Storage** de notre cluster **Datacenter**.
 
 #### Création d'un Nouvel Espace de Stockage de Type Directory
@@ -31,24 +33,31 @@ Nous créons ensuite deux espaces de stockage de type **"Directory"** pour rempl
    - Nous allons dans **Disks**, puis **Directory**.
    - Nous cliquons sur **Create: Directory** et choisissons le premier disque disponible pour le stockage.
    
+![directory](https://github.com/user-attachments/assets/cdae5c06-77e8-4e52-ab22-57a77b3a69a1)
+
 2. Sur le cluster :
    - Dans l'onglet **Storage**, nous cliquons sur **Add** et sélectionnons **Directory**.
    - Nous choisissons les deux hyperviseurs dans **Node** pour que les deux puissent accéder à cet espace de stockage.
    - Pour le **Content**, nous sélectionnons **ISO image**, car cet espace servira à stocker les images ISO des machines virtuelles.
+
+![directory](https://github.com/user-attachments/assets/de536879-98b3-48fc-b32b-36974e7bfa9d)
 
 ### 1. Création des Machines Virtuelles Windows Server 2022
 
 #### 1.1. Téléchargement des Images ISO
 Pour créer nos machines virtuelles **Windows Server 2022**, nous avons besoin de deux images ISO :
 
-- Image de **Windows Server 2022** : [Lien de téléchargement]
-- Image des **drivers VirtIO** : [Lien de téléchargement]
+- Image de **Windows Server 2022** : [https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US](https://go.microsoft.com/fwlink/p/?LinkID=2195280&clcid=0x409&culture=en-us&country=US)
+- Image des **drivers VirtIO** : [https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso)
 
 Pour télécharger ces images :
 
-1. Nous nous rendons dans **Storage** sous notre hyperviseur, puis dans l'espace de stockage **Directory** que nous venons de créer.
-2. Nous allons dans l'onglet **ISO Images** et cliquons sur **Download from URL**.
+1. Nous allons dans **Storage** sous notre hyperviseur, puis dans l'espace de stockage **Directory** que nous venons de créer.
+2. On va dans l'onglet **ISO Images** et cliquons sur **Download from URL**.
 3. Nous entrons l'URL correspondante pour chaque image et lançons le téléchargement.
+
+![iso](https://github.com/user-attachments/assets/3bb7c104-49d4-432c-aff6-d76a4c224173)
+![iso](https://github.com/user-attachments/assets/d4f0487a-9851-4bb6-829b-05767dd07aec)
 
 #### 1.2. Création des Machines Virtuelles
 Dans le cadre de la mise en place de l'**Active Directory**, nous créons deux machines virtuelles **Windows Server 2022** :
@@ -57,6 +66,7 @@ Dans le cadre de la mise en place de l'**Active Directory**, nous créons deux m
 - **Le client** : qui sera membre du domaine.
 
 Nous suivons la procédure standard pour créer ces machines virtuelles, en nous assurant de bien configurer les ressources (**CPU**, **RAM**, **stockage**) et de sélectionner les images ISO que nous avons téléchargées.
+Voici le lien de la procédure que nous avons suivis : 
 
 ### 2. Installation du Système d'Exploitation Windows Server 2022
 
