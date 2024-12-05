@@ -4,9 +4,9 @@
 - **Giorgios Doussis
 
 ## Introduction
-Ce rapport présente le déroulement du laboratoire 3 du cours T3012 - Administration des réseaux (Pratique), dont l'objectif était de mettre en place et de configurer une infrastructure **Active Directory** sur **Windows Server 2022**. Ce laboratoire a impliqué la création de machines virtuelles, l'ajout de rôles et fonctionnalités, la gestion des utilisateurs et des groupes, ainsi que l'intégration de l'ordinateur au domaine.
+Ce rapport décrit le déroulement du laboratoire 3 du cours T3012 - Administration des réseaux (Pratique), dont l'objectif était de mettre en place et de configurer une infrastructure Active Directory sous Windows Server 2022. Cette configuration permet de gérer efficacement les utilisateurs, les groupes, les ordinateurs et les stratégies de groupe au sein d'un domaine.
 
-Le laboratoire s'est divisé en plusieurs étapes : la création des unités organisationnelles, la configuration des machines, l'ajout d'utilisateurs et de groupes, l'intégration du client au domaine et la gestion des politiques de domaine.
+Le laboratoire s'est divisé en plusieurs étapes clés : la préparation de l'environnement, la création des machines virtuelles, l'installation du système d'exploitation, la promotion du serveur en contrôleur de domaine, la gestion des Unités Organisationnelles et, enfin, la mise en place de stratégies de groupe (GPO) pour appliquer des politiques de sécurité spécifiques.
 
 ## Procédure
 
