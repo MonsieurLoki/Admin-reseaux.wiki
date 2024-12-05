@@ -31,7 +31,7 @@ Nous commençons par supprimer l'espace de stockage **ZFS** que nous avions cré
 #### Création d'un Nouvel Espace de Stockage de Type Directory
 Nous créons ensuite deux espaces de stockage de type **"Directory"** pour remplacer le ZFS.
 
-1. Sur l'hyperviseur *"hyp-stu-241"* :
+1. Sur l'hyperviseur *"hyp-stu-431"* :
    - Nous allons dans **Disks**, puis **Directory**.
    - Nous cliquons sur **Create: Directory** et choisissons le premier disque disponible pour le stockage.
    
@@ -227,98 +227,212 @@ Pour transformer notre serveur en contrôleur de domaine :
 Après l'installation des rôles, une notification apparaît dans le **Server Manager** :
 
 1. Nous cliquons sur **"Promote this server to a domain controller"**.
-2. Comme nous créons un nouveau domaine, nous choisissons **"Add a new forest"** et entrons **"stu24.lab"** comme nom de domaine racine.
-3. Nous laissons les options par défaut, cochons **"Domain Name System (DNS) server"** et définissons un mot de passe pour le **"Directory Services Restore Mode (DSRM)"**.
-4. Nous passons les étapes suivantes en acceptant les valeurs par défaut ou en ajustant si nécessaire.
-5. Nous lançons l'installation en cliquant sur **Install**.
-6. La machine redémarre automatiquement une fois l'installation terminée.
+
+![image](https://github.com/user-attachments/assets/c4af23f6-728d-4868-ac24-bede70b38278)
+
+2. Comme nous créons un nouveau domaine, nous choisissons **"Add a new forest"** et entrons **"stu43.lab"** comme nom de domaine racine.
+
+![image](https://github.com/user-attachments/assets/56e1501c-b9b9-426e-b692-d58463a42fe4)
+
+3. Nous sélectionnons **Windows Server 2016**, cochons **"Domain Name System (DNS) server"** ainsi que **Global Catalog (GC)** et définissons un mot de passe pour le **"Directory Services Restore Mode (DSRM)"**.
+
+![image](https://github.com/user-attachments/assets/dad1be81-a9e2-4bb2-a041-79d84e025e6a)
+
+4. On peut cliquer sur **Next** car nous ne pouvons pas créer de délégation DNS.
+
+![image](https://github.com/user-attachments/assets/a881f7ed-74b9-4ad1-ad43-d366dc8fb963)
+
+5. On laisse **STU43** comme nom de domaine NetBIOS et on clique sur **Next**.
+
+![image](https://github.com/user-attachments/assets/38610899-c78c-4594-ac04-bdeb73449458)
+
+6. On laisse par défaut et on clique sur **Next**.
+
+![image](https://github.com/user-attachments/assets/b04bacfd-e326-4bc3-b33b-6599c2a15b35)
+
+7. On peut voir les sélections que nous avons effectuer et cliquer sur **Next**.
+
+![image](https://github.com/user-attachments/assets/d754feba-56e2-4535-a37b-11139c5071d1)
+
+8. On peut finalement terminer la configuration du Domain Controller en cliquant sur **Install**.
+
+![image](https://github.com/user-attachments/assets/2bb8c3c0-cc83-4ff3-854f-e2874c344c52)
+
+La machine redémarre automatiquement une fois l'installation terminée.
 
 #### 4.3. Vérification
 Après le redémarrage :
 
-1. Nous constatons que le compte administrateur est maintenant associé au domaine **"STU24"**.
-2. Nous ouvrons une invite de commandes et exécutons `dcdiag` pour vérifier que le contrôleur de domaine fonctionne correctement et que les services DNS sont opérationnels.
+1. Nous constatons que le compte administrateur est maintenant associé au domaine **"STU43"**.
 
-## 5. Organisation des Unités
-Pour structurer efficacement notre **Active Directory**, nous avons décidé de créer de nouvelles **Unités Organisationnelles (OU)**. Les OU que nous avons créées sont les suivantes :
+![image](https://github.com/user-attachments/assets/ef103f35-ce0f-4e1d-98e4-b93482abfec8)
+
+2. Nous ouvrons une invite de commandes et exécutons les commandes `dcdiag` et `dcdiag /test:DNS` pour vérifier que le contrôleur de domaine fonctionne correctement et que les services DNS sont opérationnels.
+
+![image](https://github.com/user-attachments/assets/1d6053eb-9c83-46b4-9deb-9d1e5ba5cd3c)
+
+## 5. Organizational Units
+Pour structurer efficacement notre **Active Directory**, nous allons créer de nouvelles **Organizational Units (OU)**. Les OU que nous avons créées sont les suivantes :
 
 - **utilisateurs**
 - **groupes**
 - **ordinateurs**
 
-### 5.1. Création d'une Unité Organisationnelle
+### 5.1. Création d'un Organizational Units
 Pour ajouter une nouvelle OU, nous nous rendons dans le menu **"Tools"** et sélectionnons **"Active Directory Users and Computers"**.
 
-1. Dans la console qui s'ouvre, nous effectuons un clic droit sur le nom de notre domaine **stu24.lab**.
+![image](https://github.com/user-attachments/assets/a704772e-8fc8-40b0-b5f6-18580e5cc1b1)
+
+1. Dans la console qui s'ouvre, nous effectuons un clic droit sur le nom de notre domaine **stu43.lab**.
 2. Dans le menu contextuel, nous choisissons **"New"** puis **"Organizational Unit"**.
+
+![image](https://github.com/user-attachments/assets/1a92f09b-a051-48e9-8229-7e7091cd9181)
+
 3. Une fenêtre s'ouvre alors, nous permettant de nommer notre OU. Nous saisissons le nom souhaité et cliquons sur **"OK"** pour la créer.
+
+![image](https://github.com/user-attachments/assets/eb096b44-55ab-40b7-af7e-a09091217238)
 
 ### 5.2. Création d'un Utilisateur
 Pour ajouter un nouvel utilisateur, nous naviguons jusqu'à l'OU **"utilisateurs"**, faisons un clic droit dessus, puis sélectionnons **"New"** et **"User"**.
 
+![image](https://github.com/user-attachments/assets/85b88818-2ef9-4fea-bf23-73d5f7e38d2b)
+
 1. Nous remplissons les informations requises, telles que le prénom, le nom et le nom d'utilisateur dans le domaine.
+
+![image](https://github.com/user-attachments/assets/d57374de-bec1-4647-a5ef-55d23e6ab167)
+
 2. Ensuite, nous définissons un mot de passe que l'utilisateur pourra modifier lors de sa première connexion.
+
+![image](https://github.com/user-attachments/assets/32d32eff-0faa-4bfa-9a1d-5d78ecd9f32c)
+
 3. Enfin, nous cliquons sur **"Finish"** pour finaliser la création de l'utilisateur.
+
+![image](https://github.com/user-attachments/assets/402cda8c-1da8-47ad-b259-2885a6529261)
 
 ### 5.3. Création d'un Groupe
 Pour créer un nouveau groupe, nous faisons un clic droit sur l'OU **"groupes"**, puis nous sélectionnons **"New"** et **"Group"**.
 
+![image](https://github.com/user-attachments/assets/b4d5f797-2337-45b9-a8c1-714119c46c0a)
+
 1. Nous saisissons le nom du groupe et conservons les paramètres par défaut pour le type et la portée du groupe.
+
+![image](https://github.com/user-attachments/assets/c864eb18-803c-4750-b5ba-6a0f5082e4bb)
 
 ### 5.4. Ajout d'un Utilisateur à un Groupe
 Pour ajouter un utilisateur à un groupe, nous allons dans l'OU **"utilisateurs"**, faisons un clic droit sur l'utilisateur concerné et choisissons **"Add to a group"**.
 
+![image](https://github.com/user-attachments/assets/2a5bbbaf-68f4-4bd2-831b-e08d53c175de)
+
 1. Nous entrons le nom du groupe dans lequel nous souhaitons ajouter l'utilisateur, puis cliquons sur **"Check Names"** pour valider.
+
+![image](https://github.com/user-attachments/assets/c9b616cf-7696-4044-bf66-23dd9d54605c)
+
 2. Pour vérifier que l'utilisateur a bien été ajouté au groupe, nous pouvons consulter l'onglet **"Member Of"** dans les propriétés de l'utilisateur.
 
+![image](https://github.com/user-attachments/assets/d59f1273-7bb3-4d7d-8f66-2ea92060ceee)
+
 ## 6. Intégration d'un Ordinateur au Domaine
-Nous allons maintenant ajouter notre machine virtuelle cliente au domaine **stu24.lab**.
+On va maintenant ajouter notre machine virtuelle cliente au domaine **stu43.lab**.
 
 ### 6.1. Configuration du Serveur DNS sur la Machine Client
 Pour que la machine cliente puisse rejoindre le domaine, elle doit utiliser le contrôleur de domaine comme serveur DNS principal. Nous modifions donc les paramètres réseau de la machine client en spécifiant l'adresse IP du **WIN-SERVER** comme serveur DNS.
 
+![image](https://github.com/user-attachments/assets/ba733cc0-264a-4d14-96f9-41beda8cf8c0)
+
 ### 6.2. Joindre l'Ordinateur au Domaine
-Sur la machine cliente, nous accédons au **Server Manager** et cliquons sur le texte bleu à côté de **"Computer Name"**. Dans la fenêtre qui s'ouvre, sous l'onglet **"Member Of"**, nous sélectionnons **"Domain"** et saisissons **stu24.lab**.
+Sur la machine cliente, nous accédons au **Server Manager** et cliquons sur le texte bleu à côté de **"Computer Name"**. Dans la fenêtre qui s'ouvre, sous l'onglet **"Member Of"**, nous sélectionnons **"Domain"** et saisissons **stu43.lab**.
+
+![image](https://github.com/user-attachments/assets/b3d2d88f-ff4f-42bf-a6fe-6a013f2fa9e0)
 
 1. Une invite de connexion apparaît, nous demandant des identifiants avec les droits nécessaires pour joindre le domaine. Nous utilisons les informations de l'utilisateur que nous avons créé précédemment.
-2. Une fois l'opération terminée, un message nous informe que l'ordinateur a été ajouté avec succès au domaine **stu24.lab**.
+
+![image](https://github.com/user-attachments/assets/f8cb6dad-b019-4fe8-8b65-cda223ad0eae)
+
+2. Une fois l'opération terminée, un message nous informe que l'ordinateur a été ajouté avec succès au domaine **stu43.lab**.
+
+![image](https://github.com/user-attachments/assets/f7e5c27d-9684-4f06-a240-e98a4edbbbda)
+
+3. Un message nous informe qu'il faut redémarrer la machine pour appliquer ces changements.
+
+![image](https://github.com/user-attachments/assets/842fec46-1727-4e2f-b341-0999999b6d9d)
 
 ### 6.3. Déplacement de l'Ordinateur dans l'OU Appropriée
 De retour sur le contrôleur de domaine **WIN-SERVER**, nous ouvrons **"Active Directory Users and Computers"** depuis le menu **"Tools"**. Nous constatons que la machine cliente apparaît désormais dans le domaine. Nous la déplaçons vers l'OU **"ordinateurs"** que nous avions créée.
+
+![image](https://github.com/user-attachments/assets/1db95207-7c35-490f-a7ca-0153ccd064da)
 
 ## 7. Gestion des Politiques de Domaine
 
 ### 7.1. Création d'un Objet de Stratégie de Groupe (GPO)
 Nous allons créer un **GPO** nommé **"Etudiants Policy"** pour définir des droits spécifiques aux utilisateurs du groupe **"etudiants"**. Pour cela, nous ouvrons **"Group Policy Management"** via le menu **"Tools"**.
 
-1. Dans l'arborescence du domaine **stu24.lab**, nous faisons un clic droit sur **"Group Policy Objects"** et choisissons **"New"**.
+![image](https://github.com/user-attachments/assets/875db7ae-2176-4da8-a172-27b90cc96b0e)
+
+1. Dans l'arborescence du domaine **stu43.lab**, nous faisons un clic droit sur **"Group Policy Objects"** et choisissons **"New"**.
+
+![image](https://github.com/user-attachments/assets/1d39fc16-f138-4751-9eee-c610744a38cf)
+
 2. Nous saisissons le nom du GPO et cliquons sur **"OK"** pour le créer.
+
+![image](https://github.com/user-attachments/assets/3b4c1751-1346-4334-ad20-610ac0d61026)
+
 3. Pour modifier les paramètres du GPO, nous faisons un clic droit dessus et sélectionnons **"Edit"**.
-4. Dans l'éditeur de stratégie de groupe, nous pouvons configurer les paramètres souhaités.
+
+![image](https://github.com/user-attachments/assets/69abf5c3-9d1d-4112-a8c5-3fc76b2fd31e)
 
 ### 7.2. Configuration des Paramètres NTP
-Dans l'éditeur de stratégie de groupe, nous naviguons jusqu'au dossier **"Time Providers"**.
+Dans le GPO, nous naviguons jusqu'au dossier **"Time Providers"**.
+Pour trouver le dossier, il faut aller dans computer configuration->administrative templates->system-windows time service->time providers
+
+![image](https://github.com/user-attachments/assets/79d0ba65-695c-490f-93a2-e8f868812fbc)
 
 1. Nous activons les deux paramètres liés au **Windows NTP Client** en double-cliquant sur chacun d'eux et en sélectionnant **"Enabled"**.
+
+![image](https://github.com/user-attachments/assets/4b11714c-70de-4a06-b649-a41437ca14e0)
+
 2. Après activation, les paramètres apparaissent comme étant activés.
 
+![image](https://github.com/user-attachments/assets/fb80f218-18ab-4cb8-bd39-3e45d4665f13)
+
 ### 7.3. Mise en Place d'une Politique de Complexité des Mots de Passe
-Nous nous rendons dans **"Account Policies"** puis **"Password Policy"** pour accéder aux politiques de mots de passe.
+Nous nous rendons dans le dossier **"Password Policy"** pour accéder aux politiques de mots de passe.
+Pour le trouver, il faut aller dans policies->windows settings->security settings->account policies->password policy
+
+![image](https://github.com/user-attachments/assets/ca010e88-0a58-4340-8a0e-9fa751046b88)
 
 1. Nous activons le paramètre **"Password must meet complexity requirements"** en le double-cliquant et en sélectionnant **"Enabled"**.
+
+![image](https://github.com/user-attachments/assets/246a79ae-c630-4a74-86ae-97f15a832d1a)
+
 2. Le paramètre apparaît désormais comme activé.
 
+![image](https://github.com/user-attachments/assets/217482f4-5861-4718-a9d3-216825950308)
+
 ### 7.4. Autorisation du Bureau à Distance (RDP) pour les Utilisateurs
-Pour permettre aux membres du groupe **"etudiants"** d'utiliser le **Bureau à Distance**, nous modifions le paramètre **"Allow users to connect remotely by using Remote Desktop Services"** situé dans **"Connections"** sous **"Remote Desktop Sessions"**.
+Pour permettre aux membres du groupe **"etudiants"** d'utiliser le **Bureau à Distance**, nous modifions le paramètre **"Allow users to connect remotely by using Remote Desktop Services"** situé dans le dossier **"Connections"**.
+Pour trouver ce dossier, il faut aller dans policies->administrative templates->windows components->remote desktop services->remote desktop session host->connections
+
+![image](https://github.com/user-attachments/assets/d8613a7c-bf87-4b4d-aa2f-799a0d8f970e)
 
 1. Nous activons le paramètre en sélectionnant **"Enabled"**.
+
+![image](https://github.com/user-attachments/assets/5d1ce92b-d5de-427a-bb00-b77017f37293)
+
 2. Nous confirmons que le paramètre est bien activé.
+
+![image](https://github.com/user-attachments/assets/765f7ac3-d2d2-47fc-9cbe-2ce55ab8977e)
 
 ### 7.5. Liaison du GPO au Groupe
 Pour que les paramètres du GPO s'appliquent au groupe **"etudiants"**, nous devons lier le GPO à l'OU correspondante.
 
 1. Nous faisons un clic droit sur l'OU **"groupes"** et choisissons **"Link an Existing GPO"**.
-2. Dans la fenêtre qui s'ouvre, nous sélectionnons notre domaine **stu24.lab** et le GPO **"Etudiants Policy"**.
+
+![image](https://github.com/user-attachments/assets/ba248f48-69a0-40dc-a591-c0b714ad3b3b)
+
+2. Dans la fenêtre qui s'ouvre, nous sélectionnons notre domaine **stu43.lab** et le GPO **"Etudiants Policy"**.
+
+![image](https://github.com/user-attachments/assets/3d5b1cb0-ceee-415a-9692-dd37fd540e15)
+
 3. Ensuite, nous ajustons le filtrage de sécurité du GPO :
    - Dans les propriétés du GPO **"Etudiants Policy"**, nous allons dans l'onglet **"Security Filtering"**.
    - Nous ajoutons le groupe **"etudiants"** en cliquant sur **"Add"**.
