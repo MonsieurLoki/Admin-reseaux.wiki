@@ -66,45 +66,86 @@ Dans le cadre de la mise en place de l'**Active Directory**, nous créons deux m
 - **Le client** : qui sera membre du domaine.
 
 Nous suivons la procédure standard pour créer ces machines virtuelles, en nous assurant de bien configurer les ressources (**CPU**, **RAM**, **stockage**) et de sélectionner les images ISO que nous avons téléchargées.
-Voici le lien de la procédure que nous avons suivis : 
+Voici le lien de la procédure que nous avons suivis : [Lien](https://github.com/MonsieurLoki/Admin-reseaux/wiki/Cr%C3%A9ation-machine-virtuelle-Windows-Server-2022)
 
 ### 2. Installation du Système d'Exploitation Windows Server 2022
 
 #### 2.1. Installation du Système d'Exploitation
-Nous procédons à l'installation de **Windows Server 2022** sur les deux machines virtuelles en suivant les étapes habituelles :
 
-1. Démarrage de la machine virtuelle avec l'image ISO de **Windows Server 2022** montée.
-2. Suivi des étapes de l'assistant d'installation de Windows, en choisissant les options par défaut ou celles qui conviennent à notre environnement.
+Voici le lien de la procédure que nous avons suivis pour installer Windows Server 2022 sur les machines virtuelles : [Lien](https://github.com/MonsieurLoki/Admin-reseaux/wiki/Installation-Windows-Server-2022-sur-une-machine-virtuelle)
 
 #### 2.2. Connexion au Compte Administrateur
 Une fois l'installation terminée et la machine virtuelle redémarrée, nous arrivons sur l'écran de connexion.
 
+![image](https://github.com/user-attachments/assets/4b9a0666-3e84-483f-96a1-b3bae142def4)
+
 1. Comme le raccourci clavier **"Ctrl+Alt+Delete"** ne fonctionne pas dans la console virtuelle, nous utilisons la barre d'outils située à gauche de l'écran.
 2. Nous cliquons sur l'icône correspondante pour envoyer le signal **"Ctrl+Alt+Delete"** à la machine virtuelle.
+
+![image](https://github.com/user-attachments/assets/640cec13-bf70-4713-9ca6-5e7c976ae91a)
+
 3. Nous saisissons le mot de passe de l'administrateur pour nous connecter.
 
+![image](https://github.com/user-attachments/assets/c541acc3-f8fe-43fe-a90f-44479a137327)
+
 ### 3. Configurations de Base des Machines Virtuelles
-Nous effectuons les configurations suivantes sur les deux machines, le serveur et le client.
+L'application "Server Manager" va automatiquement s'ouvrir après s'être connecté.
+Les configurations suivantes faisant partie du point 3 sont à effectuer sur les deux machines, le serveur et le client.
+
+![image](https://github.com/user-attachments/assets/232469ab-7dec-4011-b412-71a294b08f48)
 
 #### 3.1. Installation d'une Carte Réseau
 À l'ouverture du **Server Manager**, nous remarquons qu'aucune carte réseau n'est installée.
+C'est nécessaire pour attribuer une adresse IP statique à notre machine. Nous allons donc nous rendre sur le driver VirtiO et utiliser le wizard "virtio-win-gt-x64".
 
-1. Nous montons l'image ISO des **drivers VirtIO** sur la machine virtuelle.
-2. Nous naviguons jusqu'au dossier contenant le programme d'installation, par exemple **virtio-win-gt-x64**.
-3. Nous lançons l'assistant d'installation et suivons les étapes pour installer les drivers réseau.
-4. Une fois l'installation terminée, une carte réseau **"Ethernet"** apparaît dans le **Server Manager**.
+![image](https://github.com/user-attachments/assets/a53a6178-630e-46e5-98af-bfdb3419ed9d)
+
+On clique sur **Next**.
+
+![image](https://github.com/user-attachments/assets/840161c8-7fa8-426a-9563-6ec1b27faa5a)
+
+On accepte les termes et on clique sur **Next**.
+
+![image](https://github.com/user-attachments/assets/be63dc38-8d48-47a8-8eec-7f3ab228f10b)
+
+On laisse par défaut et on on clique sur **Next**.
+
+![image](https://github.com/user-attachments/assets/a4add11b-6f5a-44fb-85c2-7ba563f8789c)
+
+On peut cliquer sur **Install** pour installer la carte réseau.
+
+![image](https://github.com/user-attachments/assets/7fe282c8-98d7-413e-bbe9-ec4ba183f9fe)
+
+On clique sur **Finish** pour finir l'installation.
+
+![image](https://github.com/user-attachments/assets/b690d433-962c-40d3-8643-f266a8c4c3b4)
+
+On peut finalement voir un paramètre Ethernet dans l'interface du Server Manager.
+
+![image](https://github.com/user-attachments/assets/70f590a5-bb7a-4117-a428-ffc0879beb50)
 
 #### 3.2. Attribution d'une Adresse IP
 Pour configurer une adresse IP statique :
 
 1. Nous cliquons sur le texte bleu à côté de **"Ethernet"** dans le **Server Manager** pour ouvrir les **Network Connections**.
+
+![image](https://github.com/user-attachments/assets/6fadfa61-cc72-491b-b349-829a3e9cec25)
+
 2. Nous faisons un clic droit sur **"Ethernet"** et sélectionnons **Properties**.
-3. Nous double-cliquons sur **Internet Protocol Version 4 (TCP/IPv4)**.
+
+![image](https://github.com/user-attachments/assets/b19a613e-75f6-4e0c-9014-099905a2030e)
+
+3. Nous cliquons sur **Internet Protocol Version 4 (TCP/IPv4)** et sélectionnons **Properties**.
+
+![image](https://github.com/user-attachments/assets/d04bc867-ecdf-49c9-865a-c2c098a1ccca)
+
 4. Nous choisissons **"Use the following IP address"** et entrons les informations nécessaires :
    - Adresse IP
    - Masque de sous-réseau
    - Passerelle par défaut
    - Serveur DNS
+
+![image](https://github.com/user-attachments/assets/c70a8efd-55be-4c9c-87e9-95101da8d7d3)
 
 #### 3.3. Modification du Fuseau Horaire
 Pour ajuster le fuseau horaire :
@@ -112,18 +153,28 @@ Pour ajuster le fuseau horaire :
 1. Dans le **Server Manager**, nous cliquons sur le texte bleu à côté de **"Time zone"**.
 2. Nous sélectionnons **"(UTC+01:00) Brussels"** dans la liste des fuseaux horaires.
 
+![image](https://github.com/user-attachments/assets/ecff9cdb-8ee1-41c2-b799-e3a0cc069a62)
+
 #### 3.4. Renommage de la Machine Virtuelle
 Pour faciliter l'identification des machines :
 
 1. Nous cliquons sur le texte bleu à côté de **"Computer name"** dans le **Server Manager**.
-2. Nous cliquons sur **"Change"** et entrons le nouveau nom de la machine (par exemple, **"ServeurAD"** pour le serveur et **"Client1"** pour le client).
+2. Nous cliquons sur **"Change"** et entrons le nouveau nom de la machine (par exemple, **"WIN-SERVER"** pour le serveur et **"WIN-CLIENT"** pour le client).
+
+![image](https://github.com/user-attachments/assets/1e158d05-e30e-45c3-bf53-fc301e85ba26)
+![image](https://github.com/user-attachments/assets/0d4ecce1-e45d-47d8-b7eb-0abe490c4303)
+
 3. Nous appliquons les changements et redémarrons la machine pour que le nouveau nom soit pris en compte.
+
+![image](https://github.com/user-attachments/assets/b938f942-bd7f-4e0b-b6c2-7598a9a6b8c6)
 
 #### 3.5. Vérification
 Après le redémarrage :
 
 1. Nous acceptons que la machine soit détectable sur le réseau lorsque le pare-feu nous le demande.
-2. Nous vérifions que la connexion réseau est active et que nous avons accès à Internet en ouvrant un navigateur ou en utilisant la commande `ping`.
+2. Nous constatons que la connexion réseau est active et que nous avons accès à Internet.
+
+![image](https://github.com/user-attachments/assets/19438ab1-c1d8-4dd3-b70b-6e8da3a1ce34)
 
 ### 4. Configuration du Contrôleur de Domaine
 Les étapes suivantes sont réalisées sur la machine virtuelle qui servira de serveur.
@@ -132,15 +183,43 @@ Les étapes suivantes sont réalisées sur la machine virtuelle qui servira de s
 Pour transformer notre serveur en contrôleur de domaine :
 
 1. Dans le **Server Manager**, nous cliquons sur **Manage**, puis **Add Roles and Features**.
-2. Nous suivons l'assistant en choisissant une **Installation basée sur un rôle ou une fonctionnalité**.
-3. Nous sélectionnons notre serveur comme destination.
-4. Dans la liste des rôles, nous cochons :
+
+![image](https://github.com/user-attachments/assets/3ea865a9-28d5-498a-a62b-6af794adac58)
+
+2. Nous cliquons simplement sur **Next**
+
+![image](https://github.com/user-attachments/assets/18c5d348-f965-464f-ac20-be83a77df266)
+
+3. Nous suivons l'assistant en choisissant **Role-based or feature-based installation**.
+
+![image](https://github.com/user-attachments/assets/1667bfee-4e28-4ad5-8368-e153cf33e24e)
+
+4. Nous sélectionnons notre serveur.
+
+![image](https://github.com/user-attachments/assets/80b044f7-fe59-4346-842b-f3ac63bfc918)
+
+5. Dans la liste des rôles, nous cochons :
    - **Active Directory Domain Services**
    - **DHCP Server**
    - **DNS Server**
-5. À chaque fois, nous cliquons sur **Add Features** lorsque la fenêtre contextuelle apparaît.
-6. Dans les fonctionnalités, nous ajoutons **Group Policy Management**.
-7. Nous poursuivons jusqu'à la fin de l'assistant et cliquons sur **Install**.
+
+![image](https://github.com/user-attachments/assets/d4cae656-2905-4ccf-b4d5-94d29fd7f155)
+
+6. À chaque fois, nous cliquons sur **Add Features** lorsque la fenêtre contextuelle apparaît.
+
+![image](https://github.com/user-attachments/assets/18e849d6-d418-4811-958e-37ca46281103)
+
+7. Dans les fonctionnalités, nous ajoutons **Group Policy Management**.
+
+![image](https://github.com/user-attachments/assets/67d313dc-db46-474e-a633-c97158afe630)
+
+8. Nous poursuivons jusqu'à la fin de l'assistant et cliquons sur **Install**.
+
+![image](https://github.com/user-attachments/assets/f2281054-0117-4566-8cd4-f5f74bb39ac5)
+![image](https://github.com/user-attachments/assets/24b08720-adb9-45ba-9949-683158c5f0d7)
+![image](https://github.com/user-attachments/assets/1968222b-bd1e-408c-81cb-648186ab1c34)
+![image](https://github.com/user-attachments/assets/7ab3cdae-6d2e-42e1-9a85-db5d77da3a42)
+
 
 #### 4.2. Promotion du Serveur en Contrôleur de Domaine
 Après l'installation des rôles, une notification apparaît dans le **Server Manager** :
