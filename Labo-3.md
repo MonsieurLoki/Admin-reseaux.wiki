@@ -22,8 +22,10 @@ Nous commençons par supprimer l'espace de stockage **ZFS** que nous avions cré
 1. Nous allons dans l'onglet **ZFS** de l'un de nos hyperviseurs.
 2. Nous cliquons sur **More**, puis sélectionnons **Destroy**.
 3. Un message de confirmation apparaît, on entre le nom du volume ZFS et confirmons en cliquant sur **Remove**.
+
 ![zfs](https://github.com/user-attachments/assets/7453e183-a4b6-454e-8050-32bab7238414)
 ![zfs](https://github.com/user-attachments/assets/4cc42875-2448-470b-85ea-db3e587a0445)
+
 4. Ensuite, nous supprimons également cet espace de stockage dans l'onglet **Storage** de notre cluster **Datacenter**.
 
 #### Création d'un Nouvel Espace de Stockage de Type Directory
