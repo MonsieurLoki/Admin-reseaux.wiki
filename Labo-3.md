@@ -435,10 +435,19 @@ Pour que les paramètres du GPO s'appliquent au groupe **"etudiants"**, nous dev
 
 3. Ensuite, nous ajustons le filtrage de sécurité du GPO :
    - Dans les propriétés du GPO **"Etudiants Policy"**, nous allons dans l'onglet **"Security Filtering"**.
-   - Nous ajoutons le groupe **"etudiants"** en cliquant sur **"Add"**.
+   - Nous ajoutons le groupe **"etudiants"** en cliquant sur **"Add"** et vérifions que le groupe a bien été validé en cliquant sur **Check Names**.
+
+![image](https://github.com/user-attachments/assets/7c8455b4-3778-4e70-b5e5-a168d1496d37)
+
    - Nous retirons **"Authenticated Users"** pour que seuls les membres du groupe **"etudiants"** soient affectés par ce GPO.
    
+![image](https://github.com/user-attachments/assets/fa310b3e-7116-47a4-b675-b80702c9c2f1)
+
 Ainsi, les paramètres du GPO **"Etudiants Policy"** s'appliqueront uniquement aux utilisateurs du groupe **"etudiants"**.
+
+![image](https://github.com/user-attachments/assets/a058775b-16b5-45c4-8949-da8401961de5)
+
+## Schéma
 
 ## Conclusion
 En résumé, nous avons mis en place une infrastructure **Active Directory** opérationnelle sur **Windows Server 2022**. Après avoir ajusté notre environnement, créé les machines virtuelles et effectué les configurations de base, nous avons structuré notre domaine avec des **Unités Organisationnelles**, des **utilisateurs**, des **groupes** et des **GPO spécifiques**. Cela nous a permis de comprendre et d'appliquer les principes essentiels de l'administration réseau sous Windows.
