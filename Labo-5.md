@@ -308,4 +308,6 @@ Une fois LibreNMS installé, nous arrivons sur le menu et allons pouvoir ajouter
 
 ![image](https://github.com/user-attachments/assets/b57c29ea-a6fc-4e2a-b50c-a3b0976d825e)
 
+### 4. Ajout des nodes à monitorer
+
 
