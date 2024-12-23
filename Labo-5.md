@@ -437,6 +437,8 @@ Quand on va dans Devices -> All devices, on peut voir tous les appareils que Lib
 
 Après un certain LibreNMS accumule des informations relativement détaillées, en fonction des configurations snmp respectives des différents appareils monitorés, potentiellement aussi diverses que l'utlisation du cpu, de la mémoire, de l'espace disque, du réseau, la températeur des cpus, la vitesse de rotation des ventilateurs, etc
 
+![image](https://github.com/user-attachments/assets/f73d5a41-be22-473c-ae0e-24002337f959)
+
 ![image](https://github.com/user-attachments/assets/008247da-5f23-4b62-832a-7c2b0d257bc4)
 
 ![image](https://github.com/user-attachments/assets/c051555a-d963-435f-b726-7038ab8a3a63)
