@@ -443,6 +443,16 @@ Après un certain LibreNMS accumule des informations relativement détaillées, 
 
 ![image](https://github.com/user-attachments/assets/5a7b0caf-9189-407b-adfb-21ef65a1a2a1)
 
+#### 4.4 Wireshark captures
+
+Pour mieux comprendre le protocole snmp, nous avons utilisé wireshark.  Dans la capture d'écran ci-dessous, on peut constater plusieurs choses:
+- le filtre des packets est "snmp"
+- on peut remarquer que le LibreNMS serveur envoie des requêtes (get-request) d'un ou plusieurs OID (de la forme 1.3.6.1.2...) aux différents hosts qu'on lui a demandé de monitorer
+- les hosts répondent (get-response) avec les valeurs des OID demandés
+- dans la sous-fenêtre avec les détails on peut remarquer la présence de la "community string" (public)
+- dans cette même sous-fenêtre des détails on voit la valeur d'un OID particulier: iso.3.6.1.2.1.25.1.4.0 = STRING: "BOOT_IMAGE=/boot/vmlinuz-6.8.4-2-pve root=/dev/mapper/pve-root ro quiet; dans le contexte SNMP, iso.3.6.1.2.1.25.1.4.0 correspond à l’OID du champ hrSystemInitialLoadParameters issu du Host Resources MIB (HR-MIB); c’est un champ textuel dont l’objectif est d’indiquer les paramètres passés au système d’exploitation (ou au noyau) lors de son démarrage (par exemple, des options ou drapeaux de démarrage)
+
+![image](https://github.com/user-attachments/assets/57bb7783-563b-419c-ad7f-1fd889fea4ba)
 
 ### 5. Synthèse
 
