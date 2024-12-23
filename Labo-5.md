@@ -388,7 +388,14 @@ On donne un nom à notre règle et on finalise:
 ![image](https://github.com/user-attachments/assets/198b753e-c4f0-4294-871e-2906294a8caf)
 
 
-Pour vérifier que ça marche, on va utiliser le client snmpwalk qu'on a installé sur l'hyperviseur ci-dessus:
+Pour vérifier que ça marche, on va utiliser le client snmpwalk, cette fois-ci depuis la machine librenms:
+
+![image](https://github.com/user-attachments/assets/1c89d8a6-9c09-4dc3-855b-e16656701439)
+
+
+
+
+![image](https://github.com/user-attachments/assets/d308fb2e-ebec-4705-a311-114dee0d6a79)
 
 
 
