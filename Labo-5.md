@@ -414,9 +414,10 @@ New-NetFirewallRule -DisplayName "Allow SNMP Port 161" -Direction Inbound -Proto
 Get-NetFirewallRule -DisplayName "Allow SNMP Port 161"
 netstat -an | findstr ":161"
 ```
+#### 4.3 Ajout de hosts à monitorer dans LibreNMS
 
-![image](https://github.com/user-attachments/assets/44be1221-a93d-4a87-9799-5d789251fba1)
-
+Maintenant que nos machines sont en mesure de répondre à des requêtes snmp, on peut les ajouter à notre système de monitoring.
+Pour cela, on accède à 
 
 
 
