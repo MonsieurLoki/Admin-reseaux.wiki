@@ -20,9 +20,10 @@ On a créé un container proxmox sur base du template d'un ubuntu 24.04. Celui-c
 ### 2. Installer LibreNMS
 Nous allons installer les packages nécessaires pour créer et configurer un serveur de monitoring LibreNMS en exécutant la commande suivante :
 
-´´´bash
+```bash
 apt install acl curl fping git graphviz imagemagick mariadb-client mariadb-server mtr-tiny nginx-full nmap php-cli php-curl php-fpm php-gd php-gmp php-json php-mbstring php-mysql php-snmp php-xml php-zip rrdtool snmp snmpd unzip python3-command-runner python3-pymysql python3-dotenv python3-redis python3-setuptools python3-psutil python3-systemd python3-pip whois traceroute
-´´´
+```
+
 #### 2.1 Installer les packages requis
 
 #### 2.2 Ajouter un utilisateur librenms
