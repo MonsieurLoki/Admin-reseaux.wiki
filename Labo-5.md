@@ -310,4 +310,61 @@ Une fois LibreNMS installé, nous arrivons sur le menu et allons pouvoir ajouter
 
 ### 4. Ajout des nodes à monitorer
 
+### 5. Synthèse
 
+#### Qu'est-ce que le SNMP et à quoi sert-il ?
+Le SNMP (Simple Network Management Protocol) est un protocole de la couche application du modèle TCP/IP conçu pour faciliter la gestion et le monitoring des équipements réseau. Il permet de collecter et de transmettre des données entre un gestionnaire (manager) et des dispositifs connectés, comme des routeurs, des switches ou des imprimantes par exemple.
+
+En gros, le SNMP est utilisé pour superviser plusieurs appareils au sein d’un réseau, ce qui offre une vue centralisée sur leur état et leurs performances. Ce protocole repose sur plusieurs composants essentiels :
+
+Superviseur (manager) : responsable de la gestion des équipements.
+Nœuds (nodes) : dispositifs connectés au réseau.
+Agents SNMP : logiciels intégrés dans les équipements pour transmettre les données.
+MIB (Management Information Base) : base de données des informations disponibles.
+OID (Object Identifier) : identifiants uniques pour accéder aux informations spécifiques.
+Community strings : méthode d’authentification utilisée dans les anciennes versions.
+
+####  MIB et OID
+
+La MIB est une base de données qui regroupe tout ce qu’un équipement peut surveiller. Elle se divise en deux types d’objets :
+
+Objets scalaires : surveillent une seule donnée, comme la température d’un appareil.
+Objets tabulaires : suivent des données organisées sous forme de tableau, comme les statistiques de chaque interface réseau d’un switch.
+Les OID, ou Object Identifiers, sont des adresses uniques qui pointent vers des éléments précis dans la MIB. Par exemple :
+
+Sur une imprimante : l’OID peut identifier l’état de la cartouche d’encre.
+Sur un switch : il peut indiquer le trafic sur une interface réseau.
+
+####  Les versions de SNMP
+
+SNMPv1/v2c
+Ces versions utilisent un système d’authentification simplifié basé sur les community strings. Ces "clés", comme "public", agissent comme des mots de passe mais ne garantissent pas la sécurité, car les communications ne sont pas chiffrées.
+
+SNMPv3
+La version 3 améliore considérablement la sécurité :
+
+Utilisation de noms d’utilisateur et de mots de passe spécifiques à chaque appareil.
+Chiffrement des communications pour garantir la confidentialité.
+Intégrité des données : vérification qu’elles n’ont pas été modifiées en transit.
+Authentification de la source pour confirmer l’identité de l’expéditeur.
+Protection contre les attaques de type "Man-In-The-Middle" (MIM).
+Avec USM (User-Based Security Model), chaque utilisateur possède une clé qui génère un hash pour vérifier l’intégrité des messages échangés.
+
+#### SNMP Traps
+
+Les SNMP Traps sont des notifications automatiques envoyées par un équipement à son manager pour signaler des événements critiques, comme une panne ou le dépassement d’un seuil critique. Contrairement aux requêtes classiques, les traps sont envoyés de manière asynchrone, sans demande préalable.
+
+Il existe deux types de traps :
+
+Standard/génériques : définis par le RFC 1215, avec des événements tels que :
+coldStart : redémarrage complet.
+linkDown/linkUp : état des interfaces réseau.
+Spécifiques à l’entreprise : personnalisables pour répondre à des besoins particuliers.
+En résumé, le SNMP est un outil essentiel pour superviser les réseaux, fournissant des mécanismes simples mais efficaces pour collecter, analyser et sécuriser les données des équipements connectés.
+
+### Bibliographie
+
+[https://fr.wikipedia.org/wiki/Simple_Network_Management_Protocol](https://fr.wikipedia.org/wiki/Simple_Network_Management_Protocol)
+[https://docs.librenms.org/Installation/Install-LibreNMS/#enable-lnms-command-completion](https://docs.librenms.org/Installation/Install-LibreNMS/#enable-lnms-command-completion)
+[https://www.paessler.com/it-explained/what-is-an-snmp-community-string](https://www.paessler.com/it-explained/what-is-an-snmp-community-string)
+[https://www.fortinet.com/fr/resources/cyberglossary/simple-network-management-protocol#:~:text=SNMP%20permet%20aux%20administrateurs%20de,plus%20efficacement%20dans%20le%20r%C3%A9seau.](https://www.fortinet.com/fr/resources/cyberglossary/simple-network-management-protocol#:~:text=SNMP%20permet%20aux%20administrateurs%20de,plus%20efficacement%20dans%20le%20r%C3%A9seau)
