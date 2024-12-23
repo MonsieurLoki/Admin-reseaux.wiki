@@ -441,8 +441,6 @@ Après un certain LibreNMS accumule des informations relativement détaillées, 
 
 ![image](https://github.com/user-attachments/assets/008247da-5f23-4b62-832a-7c2b0d257bc4)
 
-![image](https://github.com/user-attachments/assets/c051555a-d963-435f-b726-7038ab8a3a63)
-
 ![image](https://github.com/user-attachments/assets/5a7b0caf-9189-407b-adfb-21ef65a1a2a1)
 
 #### 4.4 Wireshark captures
