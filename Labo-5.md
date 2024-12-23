@@ -310,6 +310,8 @@ Une fois LibreNMS installé, nous arrivons sur le menu et allons pouvoir ajouter
 
 ### 4. Ajout des nodes à monitorer
 
+test
+
 ### 5. Synthèse
 
 #### Qu'est-ce que le SNMP et à quoi sert-il ?
