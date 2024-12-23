@@ -310,7 +310,7 @@ Une fois LibreNMS installé, nous arrivons sur le menu et allons pouvoir ajouter
 
 ### 4. Ajout des nodes à monitorer
 
-test
+test2
 
 ### 5. Synthèse
 
