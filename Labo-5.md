@@ -310,9 +310,9 @@ Une fois LibreNMS installé, nous arrivons sur le menu et allons pouvoir ajouter
 
 ### 4. Ajout des nodes à monitorer
 
-#### 4.1 Ajout du service smnp sur les deux hyperviseurs (debian)
+#### 4.1 Ajout du service snmp sur des machines linux
 
-D'abord sur le premier hyperviseur.
+Installons snmp d'abord sur le premier hyperviseur.
 Pour ajouter le service sur une machine linux, il faut d'abord installer les packages snmp, l'un pour le client, l'autre pour le serveur
 
 ```bash
@@ -345,7 +345,44 @@ On constate que la machine nous renvoie bien un certain nombre d'informations.
 
 On installe snmp de la même façon sur le second hyperviseur, et sur toutes les autres machines linux qu'on veut monitorer.
 
-#### 4.2 ajout 
+#### 4.2 ajout du service snmp sur des machines Windows
+
+Installons d'abord snmp sur notre serveur Windows (cfr labo 3).
+
+Pour cela, on va dans Manage -> Add roles and features -> Features -> snmp:
+
+![image](https://github.com/user-attachments/assets/521692e5-6e8e-4e8a-9ee1-36fefd2fbfe1)
+
+Ensuite, on doit configurer le service snmp and ouvrant l'utilitaire de gestion des services:
+
+![image](https://github.com/user-attachments/assets/90933536-1612-4ab4-ac8d-53d88e10448b)
+
+Dans les propriétés, on choisit l'onglet sécurité, de façon à pouvoir indiquer la valeur du "community string" à utiliser, et, comme pour snmp sur les machines linux, de quels serveurs distant on doit servir les requêtes:
+
+![image](https://github.com/user-attachments/assets/aa2c1981-c159-4f16-bb03-3fe4df6aa8ac)
+
+Et ensuite, on rédémarre le service:
+
+![image](https://github.com/user-attachments/assets/faf66409-9578-4382-87a0-5f36676736ad)
+
+Dernière étape, on doit s'assurer que le firewall de la machine Windows permet le passage des requêtes de type snmp (i.e. en ouvrant le port udp 161):
+
+![image](https://github.com/user-attachments/assets/5ed481b5-3af5-4597-bd1f-da65efea035b)
+
+Advanced settings:
+
+![image](https://github.com/user-attachments/assets/d30fae8b-f01a-41ef-8924-18f0b471791c)
+
+Création d'une nouvelle règle "inbound" permettant l'entrée des requêtes sur le port udp/161
+
+![image](https://github.com/user-attachments/assets/372a79d2-d18b-43f4-8abd-68ece35c9795)
+
+
+Pour vérifier que ça marche, on va utiliser le client snmpwalk qu'on a installé sur l'hyperviseur ci-dessus:
+
+
+
+
 
 
 ### 5. Synthèse
