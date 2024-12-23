@@ -262,3 +262,50 @@ Nous allons copier le fichier de configuration pour logrotate :
 cp /opt/librenms/misc/librenms.logrotate /etc/logrotate.d/librenms
 ```
 
+### 3. Installer LibreNMS via son interface graphique
+
+#### 3.1. Accéder à l'interface d'installation
+Depuis un navigateur web sur notre machine virtuelle de monitoring, nous allons accéder à l'interface web de LibreNMS en allant à l'URL suivant : [http://100.69.46.37/install.](http://100.69.46.37/install)
+
+#### 3.2. Vérification des prérequis
+Nous vérifions que nous avons tous les prérequis et cliquons sur le l'icône de base de données pour continuer.
+
+![image](https://github.com/user-attachments/assets/405da2b3-4299-4c34-bc89-665e886d6269)
+
+#### 3.3. Connexion à la base de données
+Nous allons maintenant connecter LibreNMS à la base de données que nous avons précédemment créée. Pour ce faire, nous entrons les informations de connexion suivantes :
+
+Host : localhost
+Port : 3306
+User : librenms
+Password : Le mot de passe
+Database Name : librenms
+
+![image](https://github.com/user-attachments/assets/58c8244f-61e1-43e9-87d6-5b648d0a1d66)
+
+Nous pouvons ensuite build la base de données.
+
+![image](https://github.com/user-attachments/assets/1f05e9c0-2bb3-4559-8749-90541b3aec72)
+
+#### 3.4. Création de l'utilisateur administrateur
+Nous allons configurer l'utilisateur administrateur qui permettra de gérer LibreNMS. Nous devons entrer le nom de l'utilisateur admin, lui attribuer un mot de passe, et indiquer une adresse e-mail.
+
+![image](https://github.com/user-attachments/assets/acb53ec9-6130-4257-bb86-c7dd262afff2)
+
+#### 3.5. Finalisation de l'installation
+Une fois l'utilisateur admin créé, nous cliquons sur l'icône de validation.
+
+Nous gardons les paramètres de base et cliquons sur le bouton "Finish install".
+
+![image](https://github.com/user-attachments/assets/2afbe915-9e96-4821-9e40-4021c47110a3)
+
+
+Nous cliquons sur le bouton "Validate install" afin de terminer l'installation de LibreNMS.
+
+![image](https://github.com/user-attachments/assets/034ecc9a-90a5-43a1-a2dd-620f9944c082)
+
+Une fois LibreNMS installé, nous arrivons sur le menu et allons pouvoir ajouter nos nodes à monitorer. Si il y a une erreur, nous pouvons tenter de la fixer avec le bouton **Attempt to automatically fix**, ce qui devrait régler le problème.
+
+![image](https://github.com/user-attachments/assets/b57c29ea-a6fc-4e2a-b50c-a3b0976d825e)
+
+
