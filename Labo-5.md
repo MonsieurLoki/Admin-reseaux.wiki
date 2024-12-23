@@ -12,35 +12,43 @@ Ce laboratoire vise à mettre en pratique des concepts liés au monitoring d’i
 Avant de commencer le Labo 5, il est important d'avoir 2 hyperviseurs qui soient actifs et joignables.
 
 ### 1. Création d'une nouvelle machine virtuelle
-On a créé un container proxmox sur base du template d'un ubuntu 24.04. Celui-ci servira de serveur de monitoring LibreNMS. Le système d'exploitation est déjà installé sur la machine. Voici le lien de la procédure à suivre pour créer cette machine : 
-## Installer les packages requis
 
-## Ajouter un utilisateur librenms
+#### 1.1 Création de la VM ubuntu
 
-## Télécharger LibreNMS
+On a créé un container proxmox sur base du template d'un ubuntu 24.04. Celui-ci servira de serveur de monitoring LibreNMS. Le système d'exploitation est déjà installé sur la machine. Voici le lien de la procédure à suivre pour créer cette machine : [Lien](https://github.com/MonsieurLoki/Admin-reseaux/wiki/Cr%C3%A9ation-machine-virtuelle-ubuntu-24.04)
 
-## Définir les autorisations
+### 2. Installer LibreNMS
+Nous allons installer les packages nécessaires pour créer et configurer un serveur de monitoring LibreNMS en exécutant la commande suivante :
 
-## Installer les dépendances PHP
+´´´bash
+apt install acl curl fping git graphviz imagemagick mariadb-client mariadb-server mtr-tiny nginx-full nmap php-cli php-curl php-fpm php-gd php-gmp php-json php-mbstring php-mysql php-snmp php-xml php-zip rrdtool snmp snmpd unzip python3-command-runner python3-pymysql python3-dotenv python3-redis python3-setuptools python3-psutil python3-systemd python3-pip whois traceroute
+´´´
+#### 2.1 Installer les packages requis
 
-## Définir le fuseau horaire
+#### 2.2 Ajouter un utilisateur librenms
 
-## Configurer MariaDB
+#### 2.3 Télécharger LibreNMS
 
-## Configurer PHP-FPM
+#### 2.4 Définir les permissions
 
-## Configurer le serveur Web
+#### 2.5 Installer les dépendances PHP
 
-## Activer la complétion de la commande lnms
+#### 2.6 Définir le fuseau horaire
 
-## Configurer snmpd
+#### 2.7 Configurer MariaDB
 
-## Tâche planifiée
+#### 2.8 Configurer PHP-FPM
 
-## Activer le planificateur
+#### 2.9 Configurer le serveur Web (nginx)
 
-## Copier la configuration de logrotate
+#### 2.10 Configurer snmpd
 
-## Installateur Web
+#### 2.11 Configurer un Cron job
+
+#### 2.12 Activer le scheduler
+
+#### 2.13 Copier la configuration de logrotate
+
+#### 2.14 Installateur Web
 
 
