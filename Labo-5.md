@@ -310,7 +310,40 @@ Une fois LibreNMS installé, nous arrivons sur le menu et allons pouvoir ajouter
 
 ### 4. Ajout des nodes à monitorer
 
-test2
+#### 4.1 Ajout du service smnp sur les deux hyperviseurs 
+
+D'abord sur le premier hyperviseur.
+Pour ajouter le service sur une machine linux, il faut d'abord installer les packages snmp, l'un pour le client, l'autre pour le serveur
+
+```bash
+apt install snmp snmpd 
+```
+
+![image](https://github.com/user-attachments/assets/740999ea-9768-491b-ad08-f2fb31974c20)
+
+Ensuite on modifie le fichier de configuration pour que le service écoute non seulement sur le port local, mais aussi, dans notre cas, sur tout le réseau, et on s'assure que la "community" par défaut est bien "public":
+
+```bash
+vi /etc/snmp/snmpd.conf
+```
+
+![image](https://github.com/user-attachments/assets/848e438b-8a65-4eca-8064-409d528e547e)
+
+Et on redémarre le service 
+
+```bash
+systemctl restart snmpd
+```
+Ensuite, avec le client snmp (snmpwalk) on vérifie que la machine est bien en mesure de répondre à des demandes snmp
+
+```bash
+snmpwalk -v2c -c public localhost
+```
+![image](https://github.com/user-attachments/assets/60cc3fb5-62e3-4b02-802a-74d30f1b4595)
+
+On constate que la machine nous renvoit bien un certain nombre d'informations.
+
+
 
 ### 5. Synthèse
 
