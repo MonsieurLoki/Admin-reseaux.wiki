@@ -60,4 +60,7 @@ Si tout est correct, nous cliquons sur le bouton "Finish" pour finaliser la cré
 
 ![image](https://github.com/user-attachments/assets/de12a034-b6cf-41f6-8c7c-cb3318d97fcb)
 
+Voici notre nouvelle machine LibreNms:
+
+![image](https://github.com/user-attachments/assets/41aeef35-6b3a-4132-b0b1-a4390ec861ae)
 
