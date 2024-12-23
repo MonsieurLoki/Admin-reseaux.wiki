@@ -377,6 +377,16 @@ Création d'une nouvelle règle "inbound" permettant l'entrée des requêtes sur
 
 ![image](https://github.com/user-attachments/assets/372a79d2-d18b-43f4-8abd-68ece35c9795)
 
+On définit le type de règle à activer:
+
+![image](https://github.com/user-attachments/assets/53b47d1e-dd43-4bf9-942f-1801249a8b38)
+
+On détermine sur quels réseaux on veut activer cette règle.  Dans notre cas, aucun problème de le faire sur tous les réseaux, même si pas strictement nécessaire:
+![image](https://github.com/user-attachments/assets/4769edf8-0567-41dd-a71f-d89a6ca3d868)
+
+On donne un nom à notre règle et on finalise:
+![image](https://github.com/user-attachments/assets/198b753e-c4f0-4294-871e-2906294a8caf)
+
 
 Pour vérifier que ça marche, on va utiliser le client snmpwalk qu'on a installé sur l'hyperviseur ci-dessus:
 
