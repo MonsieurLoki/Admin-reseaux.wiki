@@ -417,8 +417,27 @@ netstat -an | findstr ":161"
 #### 4.3 Ajout de hosts à monitorer dans LibreNMS
 
 Maintenant que nos machines sont en mesure de répondre à des requêtes snmp, on peut les ajouter à notre système de monitoring.
-Pour cela, on accède à 
+Pour cela, on accède à notre application web LibreNMS, menu Devices -> Add Device
 
+![image](https://github.com/user-attachments/assets/8cbd139f-1f9f-47cd-b349-d46fb05db897)
+
+Ajoutons d'abord notre 1er hyperviseur (172.16.0.43), en précisant la version du protocole snmp à utiliser (v2c) et la "community string", "public" dans notre cas:
+
+![image](https://github.com/user-attachments/assets/36e13cc9-5f0a-4e3a-98ee-e34fbb79e9c6)
+
+Nous procédons de la même façon pour le 2e hyperviseur (172.16.0.243), ainsi que pour notre serveur Windows du labo 3 (10.43.0.101).
+
+Tant qu'on y est, nous ajoutons dans la liste des hosts à monitorer une machine (debian, notre vm0 du labo 1) sur laquelle on n'a pas installé le service snmp, et pour laquelle LibreNMS ne pourra nous donner que des informations basiques (up ou down, durée pour répondre à un ping)
+
+![image](https://github.com/user-attachments/assets/c44071b9-5ccd-4243-9b02-f9f9a716df8c)
+
+Quand on va dans Devices -> All devices, on peut voir tous les appareils que LibreNMS est capable de monitorer:
+
+![image](https://github.com/user-attachments/assets/1cc2742d-efc5-4bef-8508-f8ad6e500217)
+
+Après un certain LibreNMS accumule des informations relativement détaillées, en fonction des configurations snmp respectives des différents appareils monitorés, potentiellement aussi diverses que l'utlisation du cpu, de la mémoire, de l'espace disque, du réseau, la températeur des cpus, la vitesse de rotation des ventilateurs, etc
+
+![image](https://github.com/user-attachments/assets/5a7b0caf-9189-407b-adfb-21ef65a1a2a1)
 
 
 ### 5. Synthèse
