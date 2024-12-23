@@ -394,7 +394,7 @@ Pour vérifier que ça marche, on va utiliser le client snmpwalk, cette fois-ci 
 
 On procède de la même façon pour les autres serveurs Windows.
 
-Pour le machine Windows 10 Home, la procédure est légèrement différente pour activer la "feature" snmp vu que snmp n'est pas censé être activé sur ce genre de machine. Il n'y a donc pas d'interface utilisateur graphique (GUI) mais on peut quand même installer le service et le configurer via command line et powershell:
+Pour le machine Windows 10 Home, la procédure est légèrement différente pour activer la "feature" snmp vu que snmp n'est pas censé être activé sur ce genre de machine. Il n'y a donc pas d'interface utilisateur graphique (GUI) mais on peut quand même installer le service et le configurer via command line et powershell (in admin mode):
 
 ```bash
 # install with powsershell
@@ -413,7 +413,7 @@ New-NetFirewallRule -DisplayName "Allow SNMP Port 161" -Direction Inbound -Proto
 # check:
 Get-NetFirewallRule -DisplayName "Allow SNMP Port 161"
 netstat -an | findstr ":161"
-
+```
 
 ![image](https://github.com/user-attachments/assets/44be1221-a93d-4a87-9799-5d789251fba1)
 
