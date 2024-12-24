@@ -341,7 +341,7 @@ Pour cela, on va dans Manage -> Add roles and features -> Features -> snmp:
 
 ![image](https://github.com/user-attachments/assets/521692e5-6e8e-4e8a-9ee1-36fefd2fbfe1)
 
-Ensuite, on doit configurer le service snmp and ouvrant l'utilitaire de gestion des services:
+Ensuite, on doit configurer le service snmp en ouvrant l'utilitaire de gestion des services:
 
 ![image](https://github.com/user-attachments/assets/90933536-1612-4ab4-ac8d-53d88e10448b)
 
@@ -382,7 +382,7 @@ Pour vérifier que ça marche, on va utiliser le client snmpwalk, cette fois-ci 
 
 On procède de la même façon pour les autres serveurs Windows.
 
-Pour le machine Windows 10 Home, la procédure est légèrement différente pour activer la "feature" snmp vu que snmp n'est pas censé être activé sur ce genre de machine. Il n'y a donc pas d'interface utilisateur graphique (GUI) mais on peut quand même installer le service et le configurer via command line et powershell (in admin mode):
+Pour la machine Windows 10 Home, la procédure est légèrement différente pour activer la "feature" snmp vu que snmp n'est pas censé être activé sur ce genre de machine. Il n'y a donc pas d'interface utilisateur graphique (GUI) mais on peut quand même installer le service et le configurer via command line et powershell (in admin mode):
 
 ```bash
 # install with powsershell
@@ -423,7 +423,7 @@ Quand on va dans Devices -> All devices, on peut voir tous les appareils que Lib
 
 ![image](https://github.com/user-attachments/assets/1cc2742d-efc5-4bef-8508-f8ad6e500217)
 
-Après un certain LibreNMS accumule des informations relativement détaillées, en fonction des configurations snmp respectives des différents appareils monitorés, potentiellement aussi diverses que l'utlisation du cpu, de la mémoire, de l'espace disque, du réseau, la températeur des cpus, la vitesse de rotation des ventilateurs, etc
+Après un certain temps, LibreNMS accumule des informations relativement détaillées, en fonction des configurations snmp respectives des différents appareils monitorés, potentiellement aussi diverses que l'utilisation du cpu, de la mémoire, de l'espace disque, du réseau, la température des cpus, la vitesse de rotation des ventilateurs, etc
 
 ![image](https://github.com/user-attachments/assets/f73d5a41-be22-473c-ae0e-24002337f959)
 
